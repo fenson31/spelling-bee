@@ -415,8 +415,7 @@
         </div>
       </div>
     </section>
-
-    <!-- 作答區 -->
+<!-- 作答區 -->
     <section class="card hidden" id="quizCard">
       <div class="progress-wrap">
         <div class="progress-meta">
@@ -430,15 +429,16 @@
 
       <div class="question-box">
         <div class="meta-tag" id="qSourceTag">冊別 · 單元</div>
-        <div class="chinese-hint" id="qChinese">中文提示</div>
-        <div style="font-size: 0.92rem; color: var(--muted); margin-bottom: 10px;">
-          老師提問：<strong id="qPromptText">How do you spell ...?</strong>
+        <div class="chinese-hint hidden" id="qChinese"></div>
+        <div style="font-size: 0.95rem; color: var(--muted); margin: 8px 0 12px;">
+          <strong id="qPromptText">🎧 請點擊「播放提問」，聽完單字後輸入或說出拼字</strong>
         </div>
 
         <div class="audio-actions">
           <button class="btn-secondary" id="playNormalBtn">🔊 播放提問</button>
           <button class="btn-secondary" id="playSlowBtn">🐢 慢速播放</button>
           <button class="btn-secondary" id="hintLettersBtn">💡 字母數提示</button>
+          <button class="btn-secondary" id="hintChineseBtn">🈶 中文提示</button>
           <button class="btn-secondary" id="revealWordBtn">👁️ 顯示單字</button>
         </div>
 
@@ -449,7 +449,7 @@
         <input
           type="text"
           id="answerInput"
-          placeholder="輸入單字或完整回答，例如：Egypt is spelled E-g-y-p-t"
+          placeholder="輸入單字、拼字母或完整句，例如：sweater 或 S-W-E-A-T-E-R"
           autocomplete="off"
           autocapitalize="off"
           spellcheck="false"
@@ -458,8 +458,10 @@
         <button class="btn-primary" id="submitBtn">送出答案</button>
       </div>
 
+      <div id="voiceStatus" style="font-size: 0.85rem; color: var(--primary-dark); min-height: 1.2em; margin-bottom: 4px;"></div>
+
       <div style="font-size: 0.85rem; color: var(--muted);">
-        口說參考句型：<span id="targetSentence">...</span>
+        口說參考句型：<span id="targetSentence">"[Word] is spelled [逐字母拼讀]"</span>
       </div>
 
       <div class="feedback" id="feedbackBox"></div>
@@ -1760,6 +1762,7 @@
     ];
 
     // 去重複並加上唯一 ID
+// 去重複並加上唯一 ID
     const VOCAB = [];
     const seenKeys = new Set();
     RAW_VOCAB.forEach((item, idx) => {
@@ -1893,12 +1896,28 @@
         .trim();
     }
 
+    function setVoiceStatus(msg) {
+      document.getElementById("voiceStatus").textContent = msg || "";
+    }
+
     // 測驗狀態
     let quizQuestions = [];
     let currentIndex = 0;
     let sessionScore = 0;
     let sessionRecords = [];
     let answeredCurrent = false;
+    let activeRecognition = null;
+    let lastVoiceError = "";
+
+    function stopActiveRecognition() {
+      if (activeRecognition) {
+        try {
+          activeRecognition.stop();
+        } catch (e) {}
+        activeRecognition = null;
+      }
+      document.getElementById("micBtn").textContent = "🎤 語音";
+    }
 
     function startSession(customPool = null) {
       let basePool = customPool || getFilteredPool();
@@ -1910,7 +1929,6 @@
         return;
       }
 
-      // 優先挑錯題再補隨機題
       const wrongSet = new Set(state.wrongIds);
       const wrongItems = basePool.filter(v => wrongSet.has(v.id));
       const otherItems = basePool.filter(v => !wrongSet.has(v.id));
@@ -1933,20 +1951,28 @@
 
     function renderQuestion() {
       answeredCurrent = false;
+      stopActiveRecognition();
       const q = quizQuestions[currentIndex];
       const total = quizQuestions.length;
 
       document.getElementById("qCounter").textContent = `第 ${currentIndex + 1} / ${total} 題`;
       document.getElementById("sessionScore").textContent = sessionScore;
-      document.getElementById("progressFill").style.width = `${((currentIndex) / total) * 100}%`;
+      document.getElementById("progressFill").style.width = `${(currentIndex / total) * 100}%`;
 
       document.getElementById("qSourceTag").textContent =
         `${q.book === "FF3" ? "Family and Friends 3" : "Side by Side 1"} · ${q.unit}`;
-      document.getElementById("qChinese").textContent = q.zh;
-      document.getElementById("qPromptText").textContent = `How do you spell "${q.en}"?`;
+
+      // 作答前隱藏中文與單字，避免提前看到答案
+      const zhEl = document.getElementById("qChinese");
+      zhEl.textContent = q.zh;
+      zhEl.classList.add("hidden");
+
+      document.getElementById("qPromptText").textContent =
+        "🎧 請點擊「播放提問」，聽完單字後輸入或說出拼字";
       document.getElementById("hintOutput").textContent = "";
       document.getElementById("targetSentence").textContent =
-        `"${q.en} is spelled ${formatSpelledLetters(q.en)}"`;
+        '"[Word] is spelled [逐字母拼讀]"';
+      setVoiceStatus("");
 
       const input = document.getElementById("answerInput");
       input.value = "";
@@ -1965,27 +1991,33 @@
 
     function checkAnswer(userRaw) {
       if (answeredCurrent) return;
+      stopActiveRecognition();
+
       const q = quizQuestions[currentIndex];
       const cleanUser = normalizeText(userRaw);
-      if (!cleanUser) return;
+      const fb = document.getElementById("feedbackBox");
 
-      const targetWord = normalizeText(q.en);
-      const lettersNoDash = normalizeText(formatSpelledLetters(q.en).replace(/-/g, " "));
-      const lettersWithDash = normalizeText(formatSpelledLetters(q.en));
-      const fullSentence = normalizeText(`${q.en} is spelled ${formatSpelledLetters(q.en)}`);
+      if (!cleanUser) {
+        fb.className = "feedback bad";
+        fb.textContent = "請先輸入單字，或使用「🎤 語音」說出答案後再按「送出答案」！";
+        return;
+      }
+
+      const compact = str => normalizeText(str).replace(/[\s-]+/g, "");
+      const expectedCompact = compact(q.en);
+      const spelledPart = cleanUser.includes("is spelled")
+        ? cleanUser.split("is spelled").slice(1).join(" ")
+        : cleanUser;
 
       const isCorrect =
-        cleanUser === targetWord ||
-        cleanUser === lettersNoDash ||
-        cleanUser === lettersWithDash ||
-        cleanUser === fullSentence ||
-        cleanUser.includes(`${targetWord} is spelled`);
+        cleanUser === normalizeText(q.en) ||
+        compact(spelledPart) === expectedCompact;
 
       answeredCurrent = true;
       document.getElementById("answerInput").disabled = true;
       document.getElementById("submitBtn").disabled = true;
+      setVoiceStatus("");
 
-      const fb = document.getElementById("feedbackBox");
       const spelled = formatSpelledLetters(q.en);
 
       if (isCorrect) {
@@ -1997,7 +2029,7 @@
 
         fb.className = "feedback ok";
         fb.textContent =
-          `答對了！獲得 +${bonusStar} ⭐（目前連續答對 ${state.combo} 題）｜標準回答：${q.en} is spelled ${spelled}`;
+          `答對了！獲得 +${bonusStar} ⭐（目前連續答對 ${state.combo} 題）｜${q.en}（${q.zh}）→ ${q.en} is spelled ${spelled}`;
         sessionRecords.push({ q, ok: true, userAnswer: userRaw });
       } else {
         state.combo = 0;
@@ -2006,7 +2038,7 @@
         }
         fb.className = "feedback bad";
         fb.textContent =
-          `再接再厲！正確拼音：${q.en} → ${spelled}（已加入錯題庫）`;
+          `再接再厲！正確答案：${q.en}（${q.zh}）→ ${spelled}（已加入錯題庫）`;
         sessionRecords.push({ q, ok: false, userAnswer: userRaw });
       }
 
@@ -2017,6 +2049,7 @@
     }
 
     function finishSession() {
+      stopActiveRecognition();
       document.getElementById("progressFill").style.width = "100%";
       document.getElementById("quizCard").classList.add("hidden");
       document.getElementById("resultCard").classList.remove("hidden");
@@ -2047,32 +2080,83 @@
       });
     }
 
-    // 語音辨識（Web Speech API）
+    // 語音辨識（Web Speech API）：辨識結果先填入輸入框，讓使用者確認後按「送出答案」
     function startSpeechRecognition() {
+      if (answeredCurrent) return;
+
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) {
         alert("此瀏覽器不支援語音辨識，建議使用 Chrome 或改用鍵盤輸入拼音。");
         return;
       }
+
+      if (activeRecognition) {
+        stopActiveRecognition();
+        return;
+      }
+
+      window.speechSynthesis?.cancel();
+      lastVoiceError = "";
+
       const rec = new SpeechRecognition();
       rec.lang = "en-US";
-      rec.interimResults = false;
+      rec.interimResults = true;
       rec.maxAlternatives = 1;
 
       const micBtn = document.getElementById("micBtn");
-      micBtn.textContent = "🎙️ 聆聽中...";
+      activeRecognition = rec;
+      micBtn.textContent = "🎙️ 聆聽中（點此停止）";
+      setVoiceStatus("🎙️ 正在聆聽，請說出單字或逐字拼讀...");
+
       rec.onresult = event => {
-        const transcript = event.results[0][0].transcript;
+        const transcript = Array.from(event.results)
+          .map(r => r[0].transcript)
+          .join(" ")
+          .trim();
         document.getElementById("answerInput").value = transcript;
-        checkAnswer(transcript);
+
+        const lastRes = event.results[event.results.length - 1];
+        if (lastRes && lastRes.isFinal) {
+          setVoiceStatus(`✅ 已辨識：「${transcript}」，請按「送出答案」`);
+        } else {
+          setVoiceStatus(`🎙️ 辨識中：${transcript}`);
+        }
       };
+
       rec.onend = () => {
+        activeRecognition = null;
         micBtn.textContent = "🎤 語音";
+        const val = document.getElementById("answerInput").value.trim();
+        if (!answeredCurrent && val) {
+          setVoiceStatus(`✅ 已填入「${val}」，請確認後按下「送出答案」`);
+        } else if (!answeredCurrent && !lastVoiceError) {
+          setVoiceStatus("⚠️ 未偵測到語音內容，請再試一次或改用鍵盤輸入。");
+        }
       };
-      rec.onerror = () => {
+
+      rec.onerror = event => {
+        lastVoiceError = event.error || "unknown";
+        activeRecognition = null;
         micBtn.textContent = "🎤 語音";
+        const errorMap = {
+          "not-allowed": "❌ 麥克風權限被拒絕，請點瀏覽器網址列左側允許使用麥克風。",
+          "service-not-allowed": "❌ 目前瀏覽器環境不允許語音辨識，建議使用 Chrome。",
+          "no-speech": "⚠️ 沒有聽到聲音，請靠近麥克風再試一次。",
+          "audio-capture": "❌ 找不到可用的麥克風裝置。",
+          "network": "❌ 語音辨識需要網路連線，請確認連線狀態。",
+          "aborted": ""
+        };
+        const msg = errorMap[event.error] ?? `⚠️ 語音辨識失敗（${event.error}），請改用鍵盤輸入。`;
+        if (msg) setVoiceStatus(msg);
       };
-      rec.start();
+
+      try {
+        rec.start();
+      } catch (e) {
+        activeRecognition = null;
+        micBtn.textContent = "🎤 語音";
+        setVoiceStatus("⚠️ 無法啟動麥克風，請再試一次。");
+      }
     }
 
     // 事件綁定
@@ -2144,11 +2228,18 @@
         `提示：共有 <code>${lettersOnly.length}</code> 個英文字母，開頭是 <code>${lettersOnly[0].toUpperCase()}</code>`;
     });
 
+    document.getElementById("hintChineseBtn").addEventListener("click", () => {
+      const q = quizQuestions[currentIndex];
+      if (!q) return;
+      document.getElementById("hintOutput").innerHTML =
+        `中文提示：<code>${q.zh}</code>`;
+    });
+
     document.getElementById("revealWordBtn").addEventListener("click", () => {
       const q = quizQuestions[currentIndex];
       if (!q) return;
       document.getElementById("hintOutput").innerHTML =
-        `單字提示：<code>${q.en}</code> → <code>${formatSpelledLetters(q.en)}</code>`;
+        `單字提示：<code>${q.en}</code>（${q.zh}）→ <code>${formatSpelledLetters(q.en)}</code>`;
     });
 
     document.getElementById("submitBtn").addEventListener("click", () => {
@@ -2175,6 +2266,7 @@
 
     document.getElementById("quitToSetupBtn").addEventListener("click", () => {
       window.speechSynthesis?.cancel();
+      stopActiveRecognition();
       document.getElementById("quizCard").classList.add("hidden");
       document.getElementById("setupCard").classList.remove("hidden");
     });
