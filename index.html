@@ -1866,7 +1866,7 @@
 
     function updatePoolSummary() {
       const pool = getFilteredPool();
-      document.getElementById("poolSummary").textContent = `符合題數：${pool.length} 題（每局抽 20 題）`;
+      document.getElementById("poolSummary").textContent = `符合題數：${pool.length} 題（每局抽 10 題）`;
     }
 
     // 語音朗讀
@@ -1935,7 +1935,7 @@
 
       const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
       const combined = [...shuffle(wrongItems), ...shuffle(otherItems)];
-      quizQuestions = combined.slice(0, Math.min(20, combined.length));
+      quizQuestions = combined.slice(0, Math.min(10, combined.length));
       quizQuestions = shuffle(quizQuestions);
 
       currentIndex = 0;
