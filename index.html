@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>20 題星星單字拼音挑戰</title>
+  <style>
+    :root {
+      --bg: #f6f8ff;
+      --card: #ffffff;
+      --primary: #3b5bdb;
+      --primary-dark: #2f49b5;
+      --accent: #f59f00;
+      --success: #2b8a3e;
+      --success-bg: #ebfbee;
+      --danger: #c92a2a;
+      --danger-bg: #fff5f5;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 55%, #fff9db 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .pill.stars {
+      color: #b45309;
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    .pill.combo {
+      color: #c2410c;
+      background: #fff7ed;
+      border-color: #fed7aa;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 10px 25px rgba(30, 41, 59, 0.06);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .book-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-tab {
+      background: #f1f5f9;
+      color: var(--text);
+      padding: 8px 14px;
+      border-color: var(--border);
+    }
+
+    .btn-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .unit-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-height: 150px;
+      overflow-y: auto;
+      padding: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .unit-chip {
+      padding: 6px 11px;
+      font-size: 0.85rem;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      color: var(--text);
+    }
+
+    .unit-chip.selected {
+      background: #dbeafe;
+      border-color: #3b82f6;
+      color: #1d4ed8;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      user-select: none;
+    }
+
+    .switch-label input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 22px;
+      font-size: 1rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text);
+      border-color: var(--border);
+      padding: 10px 14px;
+      font-size: 0.9rem;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-warn {
+      background: #fff4e6;
+      color: #d9480f;
+      border-color: #ffd8a8;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+    }
+
+    .progress-wrap {
+      margin-bottom: 16px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #4c6ef5);
+      transition: width 0.25s ease;
+    }
+
+    .question-box {
+      text-align: center;
+      padding: 18px 12px;
+      background: #f8faff;
+      border: 1px dashed #c7d2fe;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    .chinese-hint {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .meta-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: #eef2ff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .audio-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .spell-preview {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .spell-preview code {
+      background: #eef2ff;
+      color: var(--primary-dark);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .input-group input {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 14px;
+      font-size: 1.05rem;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      outline: none;
+    }
+
+    .input-group input:focus {
+      border-color: var(--primary);
+    }
+
+    .feedback {
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-top: 12px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback.ok {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #b2f2bb;
+    }
+
+    .feedback.bad {
+      display: block;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #ffc9c9;
+    }
+
+    .review-list {
+      margin-top: 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .review-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .badge-err {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .badge-ok {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>⭐ 20 題星星單字拼音挑戰</h1>
+        <p>模擬比賽提問："How do you spell [Word]?" → "[Word] is spelled ..."</p>
+      </div>
+      <div class="stats-bar">
+        <div class="pill stars">⭐ 總星星：<span id="totalStars">0</span></div>
+        <div class="pill combo">🔥 連擊：<span id="comboCount">0</span></div>
+        <div class="pill">❌ 錯題庫：<span id="wrongPoolCount">0</span></div>
+      </div>
+    </header>
+
+    <!-- 設定區 -->
+    <section class="card" id="setupCard">
+      <div class="section-title">
+        <span>1. 選擇練習範圍（共收錄 24 頁單字與片語）</span>
+        <span id="poolSummary" style="font-size: 0.85rem; color: var(--muted);">符合題數：計算中...</span>
+      </div>
+
+      <div class="book-tabs">
+        <button class="btn-tab active" data-book="ALL">全部冊別</button>
+        <button class="btn-tab" data-book="FF3">Family and Friends 3</button>
+        <button class="btn-tab" data-book="SBS1">Side by Side 1</button>
+        <button class="btn-secondary" id="selectAllUnitsBtn">全選目前單元</button>
+        <button class="btn-secondary" id="clearUnitsBtn">清空單元</button>
+      </div>
+
+      <div class="unit-grid" id="unitGrid"></div>
+
+      <div class="controls-row">
+        <label class="switch-label">
+          <input type="checkbox" id="includePhrasesToggle" checked />
+          包含片語與多字詞（關閉則僅出單一單字）
+        </label>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn-warn" id="practiceWrongBtn">重練錯題本</button>
+          <button class="btn-primary" id="startQuizBtn">開始 20 題挑戰</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 作答區 -->
+    <section class="card hidden" id="quizCard">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="qCounter">第 1 / 20 題</span>
+          <span>本局得分：<strong id="sessionScore">0</strong> / 20</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="question-box">
+        <div class="meta-tag" id="qSourceTag">冊別 · 單元</div>
+        <div class="chinese-hint" id="qChinese">中文提示</div>
+        <div style="font-size: 0.92rem; color: var(--muted); margin-bottom: 10px;">
+          老師提問：<strong id="qPromptText">How do you spell ...?</strong>
+        </div>
+
+        <div class="audio-actions">
+          <button class="btn-secondary" id="playNormalBtn">🔊 播放提問</button>
+          <button class="btn-secondary" id="playSlowBtn">🐢 慢速播放</button>
+          <button class="btn-secondary" id="hintLettersBtn">💡 字母數提示</button>
+          <button class="btn-secondary" id="revealWordBtn">👁️ 顯示單字</button>
+        </div>
+
+        <div id="hintOutput" class="spell-preview"></div>
+      </div>
+
+      <div class="input-group">
+        <input
+          type="text"
+          id="answerInput"
+          placeholder="輸入單字或完整回答，例如：Egypt is spelled E-g-y-p-t"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+        />
+        <button class="btn-secondary" id="micBtn" title="語音口說拼音">🎤 語音</button>
+        <button class="btn-primary" id="submitBtn">送出答案</button>
+      </div>
+
+      <div style="font-size: 0.85rem; color: var(--muted);">
+        口說參考句型：<span id="targetSentence">...</span>
+      </div>
+
+      <div class="feedback" id="feedbackBox"></div>
+
+      <div style="margin-top: 14px; display: flex; justify-content: space-between; gap: 10px;">
+        <button class="btn-secondary" id="quitToSetupBtn">回範圍設定</button>
+        <button class="btn-primary hidden" id="nextQuestionBtn">下一題 →</button>
+      </div>
+    </section>
+
+    <!-- 結算區 -->
+    <section class="card hidden" id="resultCard">
+      <h2 style="margin-top: 0;">🎉 本回合 20 題挑戰完成！</h2>
+      <p id="resultSummary" style="font-size: 1.05rem;"></p>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+        <button class="btn-primary" id="playAgainBtn">再玩一局 20 題</button>
+        <button class="btn-warn" id="retrySessionWrongBtn">只重練本局錯題</button>
+        <button class="btn-secondary" id="backSetupFromResultBtn">更改範圍</button>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </section>
+  </div>
+
+  <script>
+    // 整理自上傳 24 頁《Family and Friends 3》與《Side by Side 1》題庫（去重複並保留完整單字與片語）
+    const RAW_VOCAB = [
+      // Family and Friends 3 - Starter & Unit 1
+      { book: "FF3", unit: "Starter", en: "January", zh: "一月" },
+      { book: "FF3", unit: "Starter", en: "February", zh: "二月" },
+      { book: "FF3", unit: "Starter", en: "March", zh: "三月" },
+      { book: "FF3", unit: "Starter", en: "April", zh: "四月" },
+      { book: "FF3", unit: "Starter", en: "May", zh: "五月" },
+      { book: "FF3", unit: "Starter", en: "June", zh: "六月" },
+      { book: "FF3", unit: "Starter", en: "July", zh: "七月" },
+      { book: "FF3", unit: "Starter", en: "August", zh: "八月" },
+      { book: "FF3", unit: "Starter", en: "September", zh: "九月" },
+      { book: "FF3", unit: "Starter", en: "October", zh: "十月" },
+      { book: "FF3", unit: "Starter", en: "November", zh: "十一月" },
+      { book: "FF3", unit: "Starter", en: "December", zh: "十二月" },
+      { book: "FF3", unit: "Starter", en: "grandma", zh: "奶奶" },
+      { book: "FF3", unit: "Starter", en: "grandpa", zh: "爺爺" },
+      { book: "FF3", unit: "Starter", en: "mom", zh: "媽媽" },
+      { book: "FF3", unit: "Starter", en: "dad", zh: "爸爸" },
+      { book: "FF3", unit: "Starter", en: "aunt", zh: "阿姨" },
+      { book: "FF3", unit: "Starter", en: "uncle", zh: "叔叔" },
+      { book: "FF3", unit: "Starter", en: "brother", zh: "哥哥；弟弟" },
+      { book: "FF3", unit: "Starter", en: "sister", zh: "姊姊；妹妹" },
+      { book: "FF3", unit: "Starter", en: "cousin", zh: "堂表兄弟姊妹" },
+      { book: "FF3", unit: "Starter", en: "ten", zh: "十" },
+      { book: "FF3", unit: "Starter", en: "twenty", zh: "二十" },
+      { book: "FF3", unit: "Starter", en: "thirty", zh: "三十" },
+      { book: "FF3", unit: "Starter", en: "forty", zh: "四十" },
+      { book: "FF3", unit: "Starter", en: "fifty", zh: "五十" },
+      { book: "FF3", unit: "Starter", en: "sixty", zh: "六十" },
+      { book: "FF3", unit: "Starter", en: "seventy", zh: "七十" },
+      { book: "FF3", unit: "Starter", en: "eighty", zh: "八十" },
+      { book: "FF3", unit: "Starter", en: "ninety", zh: "九十" },
+      { book: "FF3", unit: "Starter", en: "one hundred", zh: "一百" },
+      { book: "FF3", unit: "Starter", en: "twenty-one", zh: "二十一" },
+      { book: "FF3", unit: "Starter", en: "twenty-two", zh: "二十二" },
+      { book: "FF3", unit: "Starter", en: "twenty-three", zh: "二十三" },
+      { book: "FF3", unit: "Starter", en: "twenty-four", zh: "二十四" },
+      { book: "FF3", unit: "Starter", en: "twenty-five", zh: "二十五" },
+      { book: "FF3", unit: "Starter", en: "twenty-six", zh: "二十六" },
+      { book: "FF3", unit: "Starter", en: "twenty-seven", zh: "二十七" },
+      { book: "FF3", unit: "Starter", en: "twenty-eight", zh: "二十八" },
+      { book: "FF3", unit: "Starter", en: "twenty-nine", zh: "二十九" },
+
+      { book: "FF3", unit: "Unit 1", en: "South Korea", zh: "南韓" },
+      { book: "FF3", unit: "Unit 1", en: "Vietnam", zh: "越南" },
+      { book: "FF3", unit: "Unit 1", en: "Mexico", zh: "墨西哥" },
+      { book: "FF3", unit: "Unit 1", en: "Thailand", zh: "泰國" },
+      { book: "FF3", unit: "Unit 1", en: "Australia", zh: "澳洲" },
+      { book: "FF3", unit: "Unit 1", en: "the U.S.A.", zh: "美國" },
+      { book: "FF3", unit: "Unit 1", en: "Brazil", zh: "巴西" },
+      { book: "FF3", unit: "Unit 1", en: "Spain", zh: "西班牙" },
+      { book: "FF3", unit: "Unit 1", en: "spring", zh: "春天" },
+      { book: "FF3", unit: "Unit 1", en: "summer", zh: "夏天" },
+      { book: "FF3", unit: "Unit 1", en: "fall", zh: "秋天" },
+      { book: "FF3", unit: "Unit 1", en: "winter", zh: "冬天" },
+      { book: "FF3", unit: "Unit 1", en: "season", zh: "季節" },
+      { book: "FF3", unit: "Unit 1", en: "garden", zh: "花園" },
+      { book: "FF3", unit: "Unit 1", en: "where", zh: "哪裡" },
+      { book: "FF3", unit: "Unit 1", en: "from", zh: "來自" },
+      { book: "FF3", unit: "Unit 1", en: "flag", zh: "國旗" },
+      { book: "FF3", unit: "Unit 1", en: "brush", zh: "刷子" },
+      { book: "FF3", unit: "Unit 1", en: "forest", zh: "森林" },
+      { book: "FF3", unit: "Unit 1", en: "animal", zh: "動物" },
+      { book: "FF3", unit: "Unit 1", en: "warm", zh: "溫暖的" },
+      { book: "FF3", unit: "Unit 1", en: "awake", zh: "醒來的" },
+      { book: "FF3", unit: "Unit 1", en: "asleep", zh: "睡著的" },
+      { book: "FF3", unit: "Unit 1", en: "sleepy", zh: "想睡的" },
+      { book: "FF3", unit: "Unit 1", en: "still", zh: "依然" },
+      { book: "FF3", unit: "Unit 1", en: "lazy", zh: "懶惰的" },
+      { book: "FF3", unit: "Unit 1", en: "because", zh: "因為" },
+      { book: "FF3", unit: "Unit 1", en: "shout", zh: "大叫" },
+      { book: "FF3", unit: "Unit 1", en: "want", zh: "想要" },
+      { book: "FF3", unit: "Unit 1", en: "leaf", zh: "樹葉" },
+      { book: "FF3", unit: "Unit 1", en: "leaves", zh: "樹葉（複數）" },
+      { book: "FF3", unit: "Unit 1", en: "hungry", zh: "餓的" },
+      { book: "FF3", unit: "Unit 1", en: "breakfast", zh: "早餐" },
+      { book: "FF3", unit: "Unit 1", en: "crayon", zh: "蠟筆" },
+      { book: "FF3", unit: "Unit 1", en: "spoon", zh: "湯匙" },
+
+      // FF3 Unit 2
+      { book: "FF3", unit: "Unit 2", en: "read comics", zh: "看漫畫書" },
+      { book: "FF3", unit: "Unit 2", en: "do gymnastics", zh: "做體操" },
+      { book: "FF3", unit: "Unit 2", en: "play chess", zh: "下西洋棋" },
+      { book: "FF3", unit: "Unit 2", en: "fish", zh: "釣魚" },
+      { book: "FF3", unit: "Unit 2", en: "play basketball", zh: "打籃球" },
+      { book: "FF3", unit: "Unit 2", en: "skateboard", zh: "溜滑板" },
+      { book: "FF3", unit: "Unit 2", en: "take photos", zh: "照相" },
+      { book: "FF3", unit: "Unit 2", en: "play volleyball", zh: "打排球" },
+      { book: "FF3", unit: "Unit 2", en: "like", zh: "喜歡" },
+      { book: "FF3", unit: "Unit 2", en: "play the guitar", zh: "彈吉他" },
+      { book: "FF3", unit: "Unit 2", en: "shop", zh: "購物" },
+      { book: "FF3", unit: "Unit 2", en: "cook", zh: "煮" },
+      { book: "FF3", unit: "Unit 2", en: "play the piano", zh: "彈鋼琴" },
+      { book: "FF3", unit: "Unit 2", en: "visit family", zh: "拜訪家人" },
+      { book: "FF3", unit: "Unit 2", en: "paint", zh: "畫畫" },
+      { book: "FF3", unit: "Unit 2", en: "easy", zh: "簡單的" },
+      { book: "FF3", unit: "Unit 2", en: "help", zh: "幫忙" },
+      { book: "FF3", unit: "Unit 2", en: "stay", zh: "待在" },
+      { book: "FF3", unit: "Unit 2", en: "space", zh: "外太空" },
+      { book: "FF3", unit: "Unit 2", en: "face", zh: "臉" },
+      { book: "FF3", unit: "Unit 2", en: "kite", zh: "風箏" },
+      { book: "FF3", unit: "Unit 2", en: "bike", zh: "腳踏車" },
+      { book: "FF3", unit: "Unit 2", en: "stone", zh: "石頭" },
+      { book: "FF3", unit: "Unit 2", en: "rope", zh: "繩子" },
+      { book: "FF3", unit: "Unit 2", en: "cube", zh: "立方體" },
+      { book: "FF3", unit: "Unit 2", en: "hobby", zh: "興趣" },
+      { book: "FF3", unit: "Unit 2", en: "best", zh: "最好的" },
+      { book: "FF3", unit: "Unit 2", en: "country", zh: "國家" },
+      { book: "FF3", unit: "Unit 2", en: "sport", zh: "運動" },
+      { book: "FF3", unit: "Unit 2", en: "traditional", zh: "傳統的" },
+      { book: "FF3", unit: "Unit 2", en: "lesson", zh: "課程" },
+      { book: "FF3", unit: "Unit 2", en: "every", zh: "每一個" },
+      { book: "FF3", unit: "Unit 2", en: "Spanish", zh: "西班牙的" },
+      { book: "FF3", unit: "Unit 2", en: "listen", zh: "聽" },
+      { book: "FF3", unit: "Unit 2", en: "pop", zh: "流行的" },
+
+      // FF3 Unit 3
+      { book: "FF3", unit: "Unit 3", en: "TV", zh: "電視" },
+      { book: "FF3", unit: "Unit 3", en: "DVD player", zh: "DVD播放器" },
+      { book: "FF3", unit: "Unit 3", en: "CD player", zh: "CD播放器" },
+      { book: "FF3", unit: "Unit 3", en: "MP3 player", zh: "MP3播放器" },
+      { book: "FF3", unit: "Unit 3", en: "camera", zh: "相機" },
+      { book: "FF3", unit: "Unit 3", en: "computer", zh: "電腦" },
+      { book: "FF3", unit: "Unit 3", en: "turn on", zh: "打開" },
+      { book: "FF3", unit: "Unit 3", en: "turn off", zh: "關掉" },
+      { book: "FF3", unit: "Unit 3", en: "put on", zh: "穿上" },
+      { book: "FF3", unit: "Unit 3", en: "sticker", zh: "貼紙" },
+      { book: "FF3", unit: "Unit 3", en: "poster", zh: "海報" },
+      { book: "FF3", unit: "Unit 3", en: "postcard", zh: "明信片" },
+      { book: "FF3", unit: "Unit 3", en: "pin", zh: "別針" },
+      { book: "FF3", unit: "Unit 3", en: "shell", zh: "貝殼" },
+      { book: "FF3", unit: "Unit 3", en: "comic", zh: "漫畫" },
+      { book: "FF3", unit: "Unit 3", en: "use", zh: "使用" },
+      { book: "FF3", unit: "Unit 3", en: "can", zh: "可以" },
+      { book: "FF3", unit: "Unit 3", en: "open", zh: "開" },
+      { book: "FF3", unit: "Unit 3", en: "close", zh: "關" },
+      { book: "FF3", unit: "Unit 3", en: "coat", zh: "大衣" },
+      { book: "FF3", unit: "Unit 3", en: "please", zh: "請" },
+      { book: "FF3", unit: "Unit 3", en: "boring", zh: "無聊的" },
+      { book: "FF3", unit: "Unit 3", en: "broken", zh: "壞掉的" },
+      { book: "FF3", unit: "Unit 3", en: "project", zh: "專題研究" },
+      { book: "FF3", unit: "Unit 3", en: "about", zh: "關於" },
+      { book: "FF3", unit: "Unit 3", en: "shark", zh: "鯊魚" },
+      { book: "FF3", unit: "Unit 3", en: "star", zh: "星星" },
+      { book: "FF3", unit: "Unit 3", en: "park", zh: "公園" },
+      { book: "FF3", unit: "Unit 3", en: "car", zh: "車子" },
+      { book: "FF3", unit: "Unit 3", en: "scarf", zh: "圍巾" },
+      { book: "FF3", unit: "Unit 3", en: "class", zh: "班級" },
+      { book: "FF3", unit: "Unit 3", en: "children", zh: "小孩（複數）" },
+      { book: "FF3", unit: "Unit 3", en: "collection", zh: "收集" },
+      { book: "FF3", unit: "Unit 3", en: "different", zh: "不同的" },
+      { book: "FF3", unit: "Unit 3", en: "jacket", zh: "夾克外套" },
+      { book: "FF3", unit: "Unit 3", en: "thing", zh: "事物；東西" },
+      { book: "FF3", unit: "Unit 3", en: "soccer", zh: "足球" },
+      { book: "FF3", unit: "Unit 3", en: "special", zh: "特別的" },
+      { book: "FF3", unit: "Unit 3", en: "some", zh: "一些" },
+      { book: "FF3", unit: "Unit 3", en: "give", zh: "給" },
+      { book: "FF3", unit: "Unit 3", en: "favorite", zh: "最喜歡的" },
+      { book: "FF3", unit: "Unit 3", en: "rabbit", zh: "兔子" },
+      { book: "FF3", unit: "Unit 3", en: "wear", zh: "穿、戴" },
+      { book: "FF3", unit: "Unit 3", en: "cool", zh: "很酷的" },
+
+      // FF3 Unit 4
+      { book: "FF3", unit: "Unit 4", en: "sail", zh: "航行" },
+      { book: "FF3", unit: "Unit 4", en: "surf", zh: "衝浪" },
+      { book: "FF3", unit: "Unit 4", en: "kayak", zh: "滑獨木舟" },
+      { book: "FF3", unit: "Unit 4", en: "windsurf", zh: "玩風帆" },
+      { book: "FF3", unit: "Unit 4", en: "snorkel", zh: "浮潛" },
+      { book: "FF3", unit: "Unit 4", en: "waterski", zh: "滑水" },
+      { book: "FF3", unit: "Unit 4", en: "swim", zh: "游泳" },
+      { book: "FF3", unit: "Unit 4", en: "dive", zh: "潛水" },
+      { book: "FF3", unit: "Unit 4", en: "polluted", zh: "被汙染的" },
+      { book: "FF3", unit: "Unit 4", en: "clean", zh: "乾淨的" },
+      { book: "FF3", unit: "Unit 4", en: "dangerous", zh: "危險的" },
+      { book: "FF3", unit: "Unit 4", en: "safe", zh: "安全的" },
+      { book: "FF3", unit: "Unit 4", en: "beautiful", zh: "美麗的" },
+      { book: "FF3", unit: "Unit 4", en: "ugly", zh: "醜的" },
+      { book: "FF3", unit: "Unit 4", en: "sandwich", zh: "三明治" },
+      { book: "FF3", unit: "Unit 4", en: "sunglasses", zh: "太陽眼鏡" },
+      { book: "FF3", unit: "Unit 4", en: "hat", zh: "帽子" },
+      { book: "FF3", unit: "Unit 4", en: "look at", zh: "看著" },
+      { book: "FF3", unit: "Unit 4", en: "fun", zh: "樂趣" },
+      { book: "FF3", unit: "Unit 4", en: "mall", zh: "商場" },
+      { book: "FF3", unit: "Unit 4", en: "ball", zh: "球" },
+      { book: "FF3", unit: "Unit 4", en: "wall", zh: "牆壁" },
+      { book: "FF3", unit: "Unit 4", en: "small", zh: "小的" },
+      { book: "FF3", unit: "Unit 4", en: "tall", zh: "高的" },
+      { book: "FF3", unit: "Unit 4", en: "dolphin", zh: "海豚" },
+      { book: "FF3", unit: "Unit 4", en: "dream", zh: "夢想；夢" },
+      { book: "FF3", unit: "Unit 4", en: "perfect", zh: "完美的" },
+      { book: "FF3", unit: "Unit 4", en: "vacation", zh: "假期" },
+      { book: "FF3", unit: "Unit 4", en: "people", zh: "人們" },
+      { book: "FF3", unit: "Unit 4", en: "boat", zh: "小船" },
+      { book: "FF3", unit: "Unit 4", en: "visit", zh: "拜訪" },
+      { book: "FF3", unit: "Unit 4", en: "friendly", zh: "友善的" },
+      { book: "FF3", unit: "Unit 4", en: "breathe", zh: "呼吸" },
+      { book: "FF3", unit: "Unit 4", en: "under", zh: "在…下面" },
+      { book: "FF3", unit: "Unit 4", en: "family", zh: "家人" },
+      { book: "FF3", unit: "Unit 4", en: "only", zh: "只有" },
+      { book: "FF3", unit: "Unit 4", en: "live", zh: "住" },
+      { book: "FF3", unit: "Unit 4", en: "sound", zh: "聲音" },
+      { book: "FF3", unit: "Unit 4", en: "call", zh: "叫；打電話" },
+
+      // FF3 Unit 5
+      { book: "FF3", unit: "Unit 5", en: "penguin", zh: "企鵝" },
+      { book: "FF3", unit: "Unit 5", en: "zebra", zh: "斑馬" },
+      { book: "FF3", unit: "Unit 5", en: "monkey", zh: "猴子" },
+      { book: "FF3", unit: "Unit 5", en: "kangaroo", zh: "袋鼠" },
+      { book: "FF3", unit: "Unit 5", en: "camel", zh: "駱駝" },
+      { book: "FF3", unit: "Unit 5", en: "lizard", zh: "蜥蜴" },
+      { book: "FF3", unit: "Unit 5", en: "crocodile", zh: "鱷魚" },
+      { book: "FF3", unit: "Unit 5", en: "flamingo", zh: "紅鶴" },
+      { book: "FF3", unit: "Unit 5", en: "angry", zh: "生氣的" },
+      { book: "FF3", unit: "Unit 5", en: "scared", zh: "害怕的" },
+      { book: "FF3", unit: "Unit 5", en: "free", zh: "自由的" },
+      { book: "FF3", unit: "Unit 5", en: "sorry", zh: "抱歉" },
+      { book: "FF3", unit: "Unit 5", en: "funny", zh: "有趣的；滑稽的" },
+      { book: "FF3", unit: "Unit 5", en: "kind", zh: "仁慈的" },
+      { book: "FF3", unit: "Unit 5", en: "sleep", zh: "睡覺" },
+      { book: "FF3", unit: "Unit 5", en: "banana", zh: "香蕉" },
+      { book: "FF3", unit: "Unit 5", en: "fly", zh: "飛" },
+      { book: "FF3", unit: "Unit 5", en: "write", zh: "寫" },
+      { book: "FF3", unit: "Unit 5", en: "notebook", zh: "筆記本" },
+      { book: "FF3", unit: "Unit 5", en: "take a photo", zh: "照相" },
+      { book: "FF3", unit: "Unit 5", en: "zoo", zh: "動物園" },
+      { book: "FF3", unit: "Unit 5", en: "fork", zh: "叉子" },
+      { book: "FF3", unit: "Unit 5", en: "horse", zh: "馬" },
+      { book: "FF3", unit: "Unit 5", en: "corn", zh: "玉米" },
+      { book: "FF3", unit: "Unit 5", en: "straw", zh: "吸管" },
+      { book: "FF3", unit: "Unit 5", en: "paw", zh: "爪子" },
+      { book: "FF3", unit: "Unit 5", en: "yawn", zh: "打呵欠" },
+      { book: "FF3", unit: "Unit 5", en: "lion", zh: "獅子" },
+      { book: "FF3", unit: "Unit 5", en: "mouse", zh: "老鼠" },
+      { book: "FF3", unit: "Unit 5", en: "nose", zh: "鼻子" },
+      { book: "FF3", unit: "Unit 5", en: "wake up", zh: "醒來" },
+      { book: "FF3", unit: "Unit 5", en: "laugh", zh: "笑；嘲笑" },
+      { book: "FF3", unit: "Unit 5", en: "little", zh: "小的" },
+      { book: "FF3", unit: "Unit 5", en: "how", zh: "如何" },
+      { book: "FF3", unit: "Unit 5", en: "away", zh: "遠離" },
+      { book: "FF3", unit: "Unit 5", en: "later", zh: "稍後" },
+      { book: "FF3", unit: "Unit 5", en: "jungle", zh: "叢林" },
+      { book: "FF3", unit: "Unit 5", en: "net", zh: "網子" },
+      { book: "FF3", unit: "Unit 5", en: "over", zh: "在…上面" },
+      { book: "FF3", unit: "Unit 5", en: "roar", zh: "吼叫" },
+      { book: "FF3", unit: "Unit 5", en: "hear", zh: "聽到" },
+      { book: "FF3", unit: "Unit 5", en: "chew", zh: "嚼" },
+      { book: "FF3", unit: "Unit 5", en: "hole", zh: "洞" },
+      { book: "FF3", unit: "Unit 5", en: "thank", zh: "謝謝" },
+
+      // FF3 Unit 6
+      { book: "FF3", unit: "Unit 6", en: "have a shower", zh: "淋浴" },
+      { book: "FF3", unit: "Unit 6", en: "brush my teeth", zh: "刷牙" },
+      { book: "FF3", unit: "Unit 6", en: "get dressed", zh: "穿衣服" },
+      { book: "FF3", unit: "Unit 6", en: "have breakfast", zh: "吃早餐" },
+      { book: "FF3", unit: "Unit 6", en: "brush my hair", zh: "梳頭髮" },
+      { book: "FF3", unit: "Unit 6", en: "get up", zh: "起床" },
+      { book: "FF3", unit: "Unit 6", en: "catch the bus", zh: "趕公車" },
+      { book: "FF3", unit: "Unit 6", en: "walk to school", zh: "走路去學校" },
+      { book: "FF3", unit: "Unit 6", en: "first", zh: "首先；第一" },
+      { book: "FF3", unit: "Unit 6", en: "then", zh: "然後；當時" },
+      { book: "FF3", unit: "Unit 6", en: "next", zh: "下一個" },
+      { book: "FF3", unit: "Unit 6", en: "finally", zh: "終於；最後" },
+      { book: "FF3", unit: "Unit 6", en: "every day", zh: "每天" },
+      { book: "FF3", unit: "Unit 6", en: "on the weekend", zh: "在週末" },
+      { book: "FF3", unit: "Unit 6", en: "o'clock", zh: "…點鐘" },
+      { book: "FF3", unit: "Unit 6", en: "one", zh: "一" },
+      { book: "FF3", unit: "Unit 6", en: "two", zh: "二" },
+      { book: "FF3", unit: "Unit 6", en: "three", zh: "三" },
+      { book: "FF3", unit: "Unit 6", en: "four", zh: "四" },
+      { book: "FF3", unit: "Unit 6", en: "five", zh: "五" },
+      { book: "FF3", unit: "Unit 6", en: "six", zh: "六" },
+      { book: "FF3", unit: "Unit 6", en: "seven", zh: "七" },
+      { book: "FF3", unit: "Unit 6", en: "eight", zh: "八" },
+      { book: "FF3", unit: "Unit 6", en: "nine", zh: "九" },
+      { book: "FF3", unit: "Unit 6", en: "eleven", zh: "十一" },
+      { book: "FF3", unit: "Unit 6", en: "twelve", zh: "十二" },
+      { book: "FF3", unit: "Unit 6", en: "thirteen", zh: "十三" },
+      { book: "FF3", unit: "Unit 6", en: "fourteen", zh: "十四" },
+      { book: "FF3", unit: "Unit 6", en: "fifteen", zh: "十五" },
+      { book: "FF3", unit: "Unit 6", en: "sixteen", zh: "十六" },
+      { book: "FF3", unit: "Unit 6", en: "seventeen", zh: "十七" },
+      { book: "FF3", unit: "Unit 6", en: "eighteen", zh: "十八" },
+      { book: "FF3", unit: "Unit 6", en: "nineteen", zh: "十九" },
+      { book: "FF3", unit: "Unit 6", en: "forty-five", zh: "四十五" },
+      { book: "FF3", unit: "Unit 6", en: "late", zh: "遲到的" },
+      { book: "FF3", unit: "Unit 6", en: "start", zh: "開始" },
+      { book: "FF3", unit: "Unit 6", en: "never", zh: "從不" },
+      { book: "FF3", unit: "Unit 6", en: "email", zh: "電子郵件" },
+      { book: "FF3", unit: "Unit 6", en: "jackaroo", zh: "牧場工作者" },
+      { book: "FF3", unit: "Unit 6", en: "work", zh: "工作" },
+      { book: "FF3", unit: "Unit 6", en: "sheep", zh: "綿羊" },
+      { book: "FF3", unit: "Unit 6", en: "farm", zh: "農田" },
+      { book: "FF3", unit: "Unit 6", en: "early", zh: "早的" },
+      { book: "FF3", unit: "Unit 6", en: "morning", zh: "早上" },
+      { book: "FF3", unit: "Unit 6", en: "ride a horse", zh: "騎馬" },
+      { book: "FF3", unit: "Unit 6", en: "look after", zh: "照顧" },
+      { book: "FF3", unit: "Unit 6", en: "snake", zh: "蛇" },
+      { book: "FF3", unit: "Unit 6", en: "job", zh: "工作" },
+      { book: "FF3", unit: "Unit 6", en: "toy", zh: "玩具" },
+      { book: "FF3", unit: "Unit 6", en: "boy", zh: "男孩" },
+      { book: "FF3", unit: "Unit 6", en: "oyster", zh: "牡蠣" },
+      { book: "FF3", unit: "Unit 6", en: "coin", zh: "錢幣" },
+      { book: "FF3", unit: "Unit 6", en: "oil", zh: "油" },
+      { book: "FF3", unit: "Unit 6", en: "soil", zh: "土壤" },
+      { book: "FF3", unit: "Unit 6", en: "cyber", zh: "網路的" },
+      { book: "FF3", unit: "Unit 6", en: "monster", zh: "怪物" },
+      { book: "FF3", unit: "Unit 6", en: "long", zh: "長的" },
+      { book: "FF3", unit: "Unit 6", en: "way", zh: "道路" },
+      { book: "FF3", unit: "Unit 6", en: "town", zh: "城鎮" },
+      { book: "FF3", unit: "Unit 6", en: "city", zh: "城市" },
+      { book: "FF3", unit: "Unit 6", en: "Internet", zh: "網際網路" },
+      { book: "FF3", unit: "Unit 6", en: "mile", zh: "英哩" },
+      { book: "FF3", unit: "Unit 6", en: "talk", zh: "交談；說話" },
+      { book: "FF3", unit: "Unit 6", en: "student", zh: "學生" },
+      { book: "FF3", unit: "Unit 6", en: "hour", zh: "小時" },
+
+      // FF3 Unit 7
+      { book: "FF3", unit: "Unit 7", en: "café", zh: "咖啡廳" },
+      { book: "FF3", unit: "Unit 7", en: "library", zh: "圖書館" },
+      { book: "FF3", unit: "Unit 7", en: "museum", zh: "博物館" },
+      { book: "FF3", unit: "Unit 7", en: "playground", zh: "遊戲場" },
+      { book: "FF3", unit: "Unit 7", en: "shopping mall", zh: "購物商場" },
+      { book: "FF3", unit: "Unit 7", en: "sports center", zh: "運動中心" },
+      { book: "FF3", unit: "Unit 7", en: "swimming pool", zh: "游泳池" },
+      { book: "FF3", unit: "Unit 7", en: "movie theater", zh: "電影院" },
+      { book: "FF3", unit: "Unit 7", en: "always", zh: "總是" },
+      { book: "FF3", unit: "Unit 7", en: "sometimes", zh: "有時候" },
+      { book: "FF3", unit: "Unit 7", en: "cereal", zh: "早餐穀片" },
+      { book: "FF3", unit: "Unit 7", en: "play", zh: "話劇" },
+      { book: "FF3", unit: "Unit 7", en: "concert", zh: "演唱會；演奏會" },
+      { book: "FF3", unit: "Unit 7", en: "actor", zh: "男演員" },
+      { book: "FF3", unit: "Unit 7", en: "movie", zh: "電影" },
+      { book: "FF3", unit: "Unit 7", en: "singer", zh: "歌手" },
+      { book: "FF3", unit: "Unit 7", en: "play tennis", zh: "打網球" },
+      { book: "FF3", unit: "Unit 7", en: "play soccer", zh: "踢足球" },
+      { book: "FF3", unit: "Unit 7", en: "listen to music", zh: "聽音樂" },
+      { book: "FF3", unit: "Unit 7", en: "watch TV", zh: "看電視" },
+      { book: "FF3", unit: "Unit 7", en: "ride a bike", zh: "騎腳踏車" },
+      { book: "FF3", unit: "Unit 7", en: "same", zh: "相同的" },
+      { book: "FF3", unit: "Unit 7", en: "surprise", zh: "驚喜" },
+      { book: "FF3", unit: "Unit 7", en: "ticket", zh: "票" },
+      { book: "FF3", unit: "Unit 7", en: "cow", zh: "牛" },
+      { book: "FF3", unit: "Unit 7", en: "clown", zh: "小丑" },
+      { book: "FF3", unit: "Unit 7", en: "flower", zh: "花" },
+      { book: "FF3", unit: "Unit 7", en: "house", zh: "房子" },
+      { book: "FF3", unit: "Unit 7", en: "round", zh: "圓的" },
+      { book: "FF3", unit: "Unit 7", en: "university", zh: "大學" },
+      { book: "FF3", unit: "Unit 7", en: "comedy", zh: "喜劇" },
+      { book: "FF3", unit: "Unit 7", en: "character", zh: "角色" },
+      { book: "FF3", unit: "Unit 7", en: "animation", zh: "動畫" },
+      { book: "FF3", unit: "Unit 7", en: "real", zh: "真正的" },
+      { book: "FF3", unit: "Unit 7", en: "voice", zh: "聲音" },
+      { book: "FF3", unit: "Unit 7", en: "company", zh: "公司" },
+      { book: "FF3", unit: "Unit 7", en: "human", zh: "人類" },
+      { book: "FF3", unit: "Unit 7", en: "scare", zh: "使…感到害怕" },
+      { book: "FF3", unit: "Unit 7", en: "scream", zh: "尖叫" },
+      { book: "FF3", unit: "Unit 7", en: "energy", zh: "能量" },
+      { book: "FF3", unit: "Unit 7", en: "grow up", zh: "長大" },
+      { book: "FF3", unit: "Unit 7", en: "teenager", zh: "青少年" },
+      { book: "FF3", unit: "Unit 7", en: "scary", zh: "恐怖的" },
+      { book: "FF3", unit: "Unit 7", en: "together", zh: "一起" },
+      { book: "FF3", unit: "Unit 7", en: "fantastic", zh: "極好的" },
+      { book: "FF3", unit: "Unit 7", en: "film", zh: "電影" },
+      { book: "FF3", unit: "Unit 7", en: "terrible", zh: "糟糕的" },
+
+      // FF3 Unit 8
+      { book: "FF3", unit: "Unit 8", en: "noodle", zh: "麵條" },
+      { book: "FF3", unit: "Unit 8", en: "bread", zh: "麵包" },
+      { book: "FF3", unit: "Unit 8", en: "meat", zh: "肉" },
+      { book: "FF3", unit: "Unit 8", en: "melon", zh: "瓜類" },
+      { book: "FF3", unit: "Unit 8", en: "cucumber", zh: "小黃瓜" },
+      { book: "FF3", unit: "Unit 8", en: "onion", zh: "洋蔥" },
+      { book: "FF3", unit: "Unit 8", en: "lemon", zh: "檸檬" },
+      { book: "FF3", unit: "Unit 8", en: "potato", zh: "馬鈴薯" },
+      { book: "FF3", unit: "Unit 8", en: "butter", zh: "奶油" },
+      { book: "FF3", unit: "Unit 8", en: "cheese", zh: "起司" },
+      { book: "FF3", unit: "Unit 8", en: "salt", zh: "鹽巴" },
+      { book: "FF3", unit: "Unit 8", en: "pepper", zh: "胡椒" },
+      { book: "FF3", unit: "Unit 8", en: "peas", zh: "青豆仁" },
+      { book: "FF3", unit: "Unit 8", en: "cookie", zh: "餅乾" },
+      { book: "FF3", unit: "Unit 8", en: "egg", zh: "蛋" },
+      { book: "FF3", unit: "Unit 8", en: "fries", zh: "薯條" },
+      { book: "FF3", unit: "Unit 8", en: "rice", zh: "米飯" },
+      { book: "FF3", unit: "Unit 8", en: "water", zh: "水" },
+      { book: "FF3", unit: "Unit 8", en: "milkshake", zh: "奶昔" },
+      { book: "FF3", unit: "Unit 8", en: "orange", zh: "橘子" },
+      { book: "FF3", unit: "Unit 8", en: "would like", zh: "想要" },
+      { book: "FF3", unit: "Unit 8", en: "pastry", zh: "糕點" },
+      { book: "FF3", unit: "Unit 8", en: "drink", zh: "飲料" },
+      { book: "FF3", unit: "Unit 8", en: "supermarket", zh: "超級市場" },
+      { book: "FF3", unit: "Unit 8", en: "come", zh: "來" },
+      { book: "FF3", unit: "Unit 8", en: "week", zh: "禮拜" },
+      { book: "FF3", unit: "Unit 8", en: "need", zh: "需要" },
+      { book: "FF3", unit: "Unit 8", en: "a lot of", zh: "很多" },
+      { book: "FF3", unit: "Unit 8", en: "top", zh: "最上面" },
+      { book: "FF3", unit: "Unit 8", en: "child", zh: "小孩" },
+      { book: "FF3", unit: "Unit 8", en: "shield", zh: "盾牌" },
+      { book: "FF3", unit: "Unit 8", en: "field", zh: "野外" },
+      { book: "FF3", unit: "Unit 8", en: "belt", zh: "皮帶" },
+      { book: "FF3", unit: "Unit 8", en: "quilt", zh: "棉被" },
+      { book: "FF3", unit: "Unit 8", en: "adult", zh: "成人" },
+      { book: "FF3", unit: "Unit 8", en: "dish", zh: "菜餚" },
+      { book: "FF3", unit: "Unit 8", en: "today", zh: "今天" },
+      { book: "FF3", unit: "Unit 8", en: "tell", zh: "告訴" },
+      { book: "FF3", unit: "Unit 8", en: "a piece of", zh: "一塊" },
+      { book: "FF3", unit: "Unit 8", en: "nice", zh: "好的" },
+      { book: "FF3", unit: "Unit 8", en: "fresh", zh: "新鮮的" },
+      { book: "FF3", unit: "Unit 8", en: "mash", zh: "搗碎" },
+      { book: "FF3", unit: "Unit 8", en: "pot", zh: "鍋子" },
+      { book: "FF3", unit: "Unit 8", en: "milk", zh: "牛奶" },
+      { book: "FF3", unit: "Unit 8", en: "mix", zh: "混合" },
+      { book: "FF3", unit: "Unit 8", en: "add", zh: "加入" },
+      { book: "FF3", unit: "Unit 8", en: "mashed potatoes", zh: "馬鈴薯泥" },
+      { book: "FF3", unit: "Unit 8", en: "oven", zh: "烤箱" },
+      { book: "FF3", unit: "Unit 8", en: "stop", zh: "停止" },
+      { book: "FF3", unit: "Unit 8", en: "brown", zh: "咖啡色的" },
+      { book: "FF3", unit: "Unit 8", en: "countable", zh: "可數的" },
+      { book: "FF3", unit: "Unit 8", en: "uncountable", zh: "不可數的" },
+
+      // FF3 Unit 9
+      { book: "FF3", unit: "Unit 9", en: "lake", zh: "湖泊" },
+      { book: "FF3", unit: "Unit 9", en: "mountain", zh: "山" },
+      { book: "FF3", unit: "Unit 9", en: "waterfall", zh: "瀑布" },
+      { book: "FF3", unit: "Unit 9", en: "ocean", zh: "海洋" },
+      { book: "FF3", unit: "Unit 9", en: "wide", zh: "寬的" },
+      { book: "FF3", unit: "Unit 9", en: "big", zh: "大的" },
+      { book: "FF3", unit: "Unit 9", en: "deep", zh: "深的" },
+      { book: "FF3", unit: "Unit 9", en: "high", zh: "高的" },
+      { book: "FF3", unit: "Unit 9", en: "building", zh: "建築物" },
+      { book: "FF3", unit: "Unit 9", en: "bridge", zh: "橋" },
+      { book: "FF3", unit: "Unit 9", en: "river", zh: "河流" },
+      { book: "FF3", unit: "Unit 9", en: "old", zh: "老的" },
+      { book: "FF3", unit: "Unit 9", en: "fast", zh: "快的" },
+      { book: "FF3", unit: "Unit 9", en: "slow", zh: "慢的" },
+      { book: "FF3", unit: "Unit 9", en: "plane", zh: "飛機" },
+      { book: "FF3", unit: "Unit 9", en: "train", zh: "火車" },
+      { book: "FF3", unit: "Unit 9", en: "cat", zh: "貓" },
+      { book: "FF3", unit: "Unit 9", en: "giraffe", zh: "長頸鹿" },
+      { book: "FF3", unit: "Unit 9", en: "the U.K.", zh: "英國" },
+      { book: "FF3", unit: "Unit 9", en: "cheetah", zh: "獵豹" },
+      { book: "FF3", unit: "Unit 9", en: "quiz", zh: "測驗" },
+      { book: "FF3", unit: "Unit 9", en: "world", zh: "世界" },
+      { book: "FF3", unit: "Unit 9", en: "Everest", zh: "珠穆朗瑪峰" },
+      { book: "FF3", unit: "Unit 9", en: "Pacific Ocean", zh: "太平洋" },
+      { book: "FF3", unit: "Unit 9", en: "right", zh: "對的" },
+      { book: "FF3", unit: "Unit 9", en: "hand", zh: "手" },
+      { book: "FF3", unit: "Unit 9", en: "pond", zh: "池塘" },
+      { book: "FF3", unit: "Unit 9", en: "plant", zh: "植物" },
+      { book: "FF3", unit: "Unit 9", en: "tent", zh: "帳篷" },
+      { book: "FF3", unit: "Unit 9", en: "lamp", zh: "檯燈" },
+      { book: "FF3", unit: "Unit 9", en: "camp", zh: "露營" },
+      { book: "FF3", unit: "Unit 9", en: "record", zh: "紀錄" },
+      { book: "FF3", unit: "Unit 9", en: "interesting", zh: "有趣的" },
+      { book: "FF3", unit: "Unit 9", en: "fact", zh: "事實" },
+      { book: "FF3", unit: "Unit 9", en: "temple", zh: "廟" },
+      { book: "FF3", unit: "Unit 9", en: "nearly", zh: "幾乎" },
+      { book: "FF3", unit: "Unit 9", en: "land", zh: "陸地" },
+      { book: "FF3", unit: "Unit 9", en: "middle", zh: "中間" },
+      { book: "FF3", unit: "Unit 9", en: "Russia", zh: "俄羅斯" },
+      { book: "FF3", unit: "Unit 9", en: "square mile", zh: "平方英哩" },
+      { book: "FF3", unit: "Unit 9", en: "earth", zh: "地球" },
+      { book: "FF3", unit: "Unit 9", en: "surface", zh: "表面" },
+      { book: "FF3", unit: "Unit 9", en: "between", zh: "在兩者之間" },
+      { book: "FF3", unit: "Unit 9", en: "Europe", zh: "歐洲" },
+      { book: "FF3", unit: "Unit 9", en: "Asia", zh: "亞洲" },
+      { book: "FF3", unit: "Unit 9", en: "flow", zh: "流動" },
+      { book: "FF3", unit: "Unit 9", en: "through", zh: "經過" },
+      { book: "FF3", unit: "Unit 9", en: "Africa", zh: "非洲" },
+      { book: "FF3", unit: "Unit 9", en: "Egypt", zh: "埃及" },
+      { book: "FF3", unit: "Unit 9", en: "last", zh: "最後的" },
+
+      // FF3 Unit 10
+      { book: "FF3", unit: "Unit 10", en: "path", zh: "小路" },
+      { book: "FF3", unit: "Unit 10", en: "grass", zh: "草" },
+      { book: "FF3", unit: "Unit 10", en: "garbage can", zh: "垃圾桶" },
+      { book: "FF3", unit: "Unit 10", en: "tree", zh: "樹" },
+      { book: "FF3", unit: "Unit 10", en: "fountain", zh: "噴水池" },
+      { book: "FF3", unit: "Unit 10", en: "litter", zh: "丟" },
+      { book: "FF3", unit: "Unit 10", en: "chase", zh: "追" },
+      { book: "FF3", unit: "Unit 10", en: "catch", zh: "接" },
+      { book: "FF3", unit: "Unit 10", en: "meet", zh: "遇到" },
+      { book: "FF3", unit: "Unit 10", en: "cross", zh: "越過" },
+      { book: "FF3", unit: "Unit 10", en: "laugh", zh: "大笑" },
+      { book: "FF3", unit: "Unit 10", en: "must", zh: "必須" },
+      { book: "FF3", unit: "Unit 10", en: "take photos", zh: "照相" },
+      { book: "FF3", unit: "Unit 10", en: "put", zh: "放" },
+      { book: "FF3", unit: "Unit 10", en: "quiet", zh: "安靜的" },
+      { book: "FF3", unit: "Unit 10", en: "cell phone", zh: "手機" },
+      { book: "FF3", unit: "Unit 10", en: "walk the dog", zh: "遛狗" },
+      { book: "FF3", unit: "Unit 10", en: "wash hands", zh: "洗手" },
+      { book: "FF3", unit: "Unit 10", en: "here", zh: "這裡" },
+      { book: "FF3", unit: "Unit 10", en: "in front of", zh: "在…前面" },
+      { book: "FF3", unit: "Unit 10", en: "look at", zh: "看著" },
+      { book: "FF3", unit: "Unit 10", en: "pick flowers", zh: "摘花" },
+      { book: "FF3", unit: "Unit 10", en: "rain", zh: "雨" },
+      { book: "FF3", unit: "Unit 10", en: "Monday", zh: "星期一" },
+      { book: "FF3", unit: "Unit 10", en: "tray", zh: "托盤" },
+      { book: "FF3", unit: "Unit 10", en: "case", zh: "手提箱" },
+      { book: "FF3", unit: "Unit 10", en: "race", zh: "比賽" },
+      { book: "FF3", unit: "Unit 10", en: "gingerbread man", zh: "薑餅人" },
+      { book: "FF3", unit: "Unit 10", en: "woman", zh: "女人" },
+      { book: "FF3", unit: "Unit 10", en: "cookie", zh: "餅乾" },
+      { book: "FF3", unit: "Unit 10", en: "if", zh: "如果" },
+      { book: "FF3", unit: "Unit 10", en: "near", zh: "在…附近" },
+      { book: "FF3", unit: "Unit 10", en: "fox", zh: "狐狸" },
+      { book: "FF3", unit: "Unit 10", en: "mouth", zh: "嘴巴" },
+
+      // FF3 Unit 11
+      { book: "FF3", unit: "Unit 11", en: "ferry", zh: "渡輪" },
+      { book: "FF3", unit: "Unit 11", en: "helicopter", zh: "直升機" },
+      { book: "FF3", unit: "Unit 11", en: "motorcycle", zh: "機車" },
+      { book: "FF3", unit: "Unit 11", en: "taxi", zh: "計程車" },
+      { book: "FF3", unit: "Unit 11", en: "bus", zh: "公車" },
+      { book: "FF3", unit: "Unit 11", en: "trolley", zh: "電車" },
+      { book: "FF3", unit: "Unit 11", en: "along", zh: "沿著" },
+      { book: "FF3", unit: "Unit 11", en: "in the middle of", zh: "在中央" },
+      { book: "FF3", unit: "Unit 11", en: "at the top of", zh: "在頂端" },
+      { book: "FF3", unit: "Unit 11", en: "inside", zh: "在裡面" },
+      { book: "FF3", unit: "Unit 11", en: "ago", zh: "多久以前" },
+      { book: "FF3", unit: "Unit 11", en: "then", zh: "當時" },
+      { book: "FF3", unit: "Unit 11", en: "yesterday", zh: "昨天" },
+      { book: "FF3", unit: "Unit 11", en: "any", zh: "任何的" },
+      { book: "FF3", unit: "Unit 11", en: "lots of", zh: "很多" },
+      { book: "FF3", unit: "Unit 11", en: "horse bus", zh: "馬車" },
+      { book: "FF3", unit: "Unit 11", en: "hundred", zh: "百" },
+      { book: "FF3", unit: "Unit 11", en: "ice cream", zh: "冰淇淋" },
+      { book: "FF3", unit: "Unit 11", en: "queen", zh: "皇后" },
+      { book: "FF3", unit: "Unit 11", en: "green", zh: "綠色" },
+      { book: "FF3", unit: "Unit 11", en: "jelly", zh: "果凍" },
+      { book: "FF3", unit: "Unit 11", en: "happy", zh: "開心的" },
+      { book: "FF3", unit: "Unit 11", en: "Thanksgiving", zh: "感恩節" },
+      { book: "FF3", unit: "Unit 11", en: "American", zh: "美國人" },
+      { book: "FF3", unit: "Unit 11", en: "America", zh: "美國" },
+      { book: "FF3", unit: "Unit 11", en: "family", zh: "家人" },
+      { book: "FF3", unit: "Unit 11", en: "when", zh: "當…" },
+      { book: "FF3", unit: "Unit 11", en: "many", zh: "很多" },
+      { book: "FF3", unit: "Unit 11", en: "native", zh: "當地的" },
+      { book: "FF3", unit: "Unit 11", en: "North America", zh: "北美洲" },
+      { book: "FF3", unit: "Unit 11", en: "farmer", zh: "農夫" },
+      { book: "FF3", unit: "Unit 11", en: "hunter", zh: "獵人" },
+      { book: "FF3", unit: "Unit 11", en: "fisherman", zh: "漁夫" },
+      { book: "FF3", unit: "Unit 11", en: "east", zh: "東邊的" },
+      { book: "FF3", unit: "Unit 11", en: "coast", zh: "海岸" },
+      { book: "FF3", unit: "Unit 11", en: "century", zh: "世紀" },
+      { book: "FF3", unit: "Unit 11", en: "European", zh: "歐洲的" },
+      { book: "FF3", unit: "Unit 11", en: "settler", zh: "殖民者" },
+      { book: "FF3", unit: "Unit 11", en: "England", zh: "英國" },
+      { book: "FF3", unit: "Unit 11", en: "area", zh: "地區" },
+      { book: "FF3", unit: "Unit 11", en: "good at", zh: "擅長於…" },
+      { book: "FF3", unit: "Unit 11", en: "soon", zh: "很快地" },
+      { book: "FF3", unit: "Unit 11", en: "everyone", zh: "每個人" },
+
+      // FF3 Unit 12
+      { book: "FF3", unit: "Unit 12", en: "young", zh: "年輕的" },
+      { book: "FF3", unit: "Unit 12", en: "handsome", zh: "英俊的" },
+      { book: "FF3", unit: "Unit 12", en: "pretty", zh: "漂亮的" },
+      { book: "FF3", unit: "Unit 12", en: "short", zh: "矮的；短的" },
+      { book: "FF3", unit: "Unit 12", en: "shy", zh: "害羞的" },
+      { book: "FF3", unit: "Unit 12", en: "cheerful", zh: "開心的" },
+      { book: "FF3", unit: "Unit 12", en: "sad", zh: "難過的" },
+      { book: "FF3", unit: "Unit 12", en: "relaxed", zh: "放鬆的" },
+      { book: "FF3", unit: "Unit 12", en: "worried", zh: "擔心的" },
+      { book: "FF3", unit: "Unit 12", en: "mean", zh: "小氣的" },
+      { book: "FF3", unit: "Unit 12", en: "generous", zh: "大方的" },
+      { book: "FF3", unit: "Unit 12", en: "have", zh: "有" },
+      { book: "FF3", unit: "Unit 12", en: "hair", zh: "頭髮" },
+      { book: "FF3", unit: "Unit 12", en: "think", zh: "想" },
+      { book: "FF3", unit: "Unit 12", en: "black", zh: "黑的" },
+      { book: "FF3", unit: "Unit 12", en: "white", zh: "白的" },
+      { book: "FF3", unit: "Unit 12", en: "night", zh: "晚上" },
+      { book: "FF3", unit: "Unit 12", en: "light", zh: "光" },
+      { book: "FF3", unit: "Unit 12", en: "sky", zh: "天空" },
+      { book: "FF3", unit: "Unit 12", en: "dry", zh: "乾的" },
+      { book: "FF3", unit: "Unit 12", en: "smile", zh: "微笑" },
+      { book: "FF3", unit: "Unit 12", en: "shine", zh: "發亮" },
+      { book: "FF3", unit: "Unit 12", en: "bright", zh: "明亮的" },
+      { book: "FF3", unit: "Unit 12", en: "straight", zh: "直的" },
+      { book: "FF3", unit: "Unit 12", en: "wedding", zh: "婚禮" },
+      { book: "FF3", unit: "Unit 12", en: "bride", zh: "新娘" },
+      { book: "FF3", unit: "Unit 12", en: "groom", zh: "新郎" },
+      { book: "FF3", unit: "Unit 12", en: "glad", zh: "開心的" },
+      { book: "FF3", unit: "Unit 12", en: "gray", zh: "灰色的" },
+      { book: "FF3", unit: "Unit 12", en: "all the time", zh: "總是" },
+      { book: "FF3", unit: "Unit 12", en: "know", zh: "知道" },
+
+      // FF3 Unit 13
+      { book: "FF3", unit: "Unit 13", en: "finish", zh: "結束" },
+      { book: "FF3", unit: "Unit 13", en: "love", zh: "愛" },
+      { book: "FF3", unit: "Unit 13", en: "hate", zh: "討厭" },
+      { book: "FF3", unit: "Unit 13", en: "heavy", zh: "重的" },
+      { book: "FF3", unit: "Unit 13", en: "soft", zh: "軟的" },
+      { book: "FF3", unit: "Unit 13", en: "difficult", zh: "困難的" },
+      { book: "FF3", unit: "Unit 13", en: "carry", zh: "攜帶" },
+      { book: "FF3", unit: "Unit 13", en: "move", zh: "搬家" },
+      { book: "FF3", unit: "Unit 13", en: "place", zh: "地方" },
+      { book: "FF3", unit: "Unit 13", en: "rainforest", zh: "雨林" },
+      { book: "FF3", unit: "Unit 13", en: "bug", zh: "蟲子" },
+      { book: "FF3", unit: "Unit 13", en: "weather", zh: "天氣" },
+      { book: "FF3", unit: "Unit 13", en: "ground", zh: "地上" },
+      { book: "FF3", unit: "Unit 13", en: "sailor", zh: "水手" },
+      { book: "FF3", unit: "Unit 13", en: "ship", zh: "船" },
+      { book: "FF3", unit: "Unit 13", en: "comfortable", zh: "舒適的" },
+      { book: "FF3", unit: "Unit 13", en: "yard", zh: "庭院" },
+      { book: "FF3", unit: "Unit 13", en: "ancient", zh: "古老的" },
+      { book: "FF3", unit: "Unit 13", en: "secret", zh: "秘密的" },
+      { book: "FF3", unit: "Unit 13", en: "alphabet", zh: "字母" },
+      { book: "FF3", unit: "Unit 13", en: "ready", zh: "準備好的" },
+      { book: "FF3", unit: "Unit 13", en: "game", zh: "遊戲" },
+      { book: "FF3", unit: "Unit 13", en: "really", zh: "非常" },
+      { book: "FF3", unit: "Unit 13", en: "Hurray!", zh: "萬歲！" },
+      { book: "FF3", unit: "Unit 13", en: "kitchen", zh: "廚房" },
+      { book: "FF3", unit: "Unit 13", en: "snow", zh: "雪" },
+      { book: "FF3", unit: "Unit 13", en: "elbow", zh: "手肘" },
+      { book: "FF3", unit: "Unit 13", en: "soap", zh: "肥皂" },
+      { book: "FF3", unit: "Unit 13", en: "bone", zh: "骨頭" },
+      { book: "FF3", unit: "Unit 13", en: "goat", zh: "山羊" },
+
+      // FF3 Unit 14
+      { book: "FF3", unit: "Unit 14", en: "paintbrush", zh: "油漆刷" },
+      { book: "FF3", unit: "Unit 14", en: "calculator", zh: "計算機" },
+      { book: "FF3", unit: "Unit 14", en: "lunchbox", zh: "午餐餐盒" },
+      { book: "FF3", unit: "Unit 14", en: "dictionary", zh: "字典" },
+      { book: "FF3", unit: "Unit 14", en: "P.E. clothes", zh: "體育服" },
+      { book: "FF3", unit: "Unit 14", en: "backpack", zh: "背包" },
+      { book: "FF3", unit: "Unit 14", en: "apron", zh: "圍裙" },
+      { book: "FF3", unit: "Unit 14", en: "sleeping bag", zh: "睡袋" },
+      { book: "FF3", unit: "Unit 14", en: "frying pan", zh: "平底煎鍋" },
+      { book: "FF3", unit: "Unit 14", en: "matches", zh: "火柴" },
+      { book: "FF3", unit: "Unit 14", en: "flashlight", zh: "手電筒" },
+      { book: "FF3", unit: "Unit 14", en: "moon", zh: "月亮" },
+      { book: "FF3", unit: "Unit 14", en: "boot", zh: "靴子" },
+      { book: "FF3", unit: "Unit 14", en: "blue", zh: "藍色" },
+      { book: "FF3", unit: "Unit 14", en: "glue", zh: "膠水" },
+      { book: "FF3", unit: "Unit 14", en: "tune", zh: "旋律" },
+      { book: "FF3", unit: "Unit 14", en: "tube", zh: "塑膠管" },
+
+      // FF3 Unit 15
+      { book: "FF3", unit: "Unit 15", en: "suitcase", zh: "行李箱" },
+      { book: "FF3", unit: "Unit 15", en: "sunscreen", zh: "防曬乳" },
+      { book: "FF3", unit: "Unit 15", en: "towel", zh: "毛巾" },
+      { book: "FF3", unit: "Unit 15", en: "shampoo", zh: "洗髮精" },
+      { book: "FF3", unit: "Unit 15", en: "toothpaste", zh: "牙膏" },
+      { book: "FF3", unit: "Unit 15", en: "toothbrush", zh: "牙刷" },
+      { book: "FF3", unit: "Unit 15", en: "tomorrow", zh: "明天" },
+      { book: "FF3", unit: "Unit 15", en: "tonight", zh: "今晚" },
+      { book: "FF3", unit: "Unit 15", en: "this afternoon", zh: "今天下午" },
+      { book: "FF3", unit: "Unit 15", en: "soon", zh: "很快" },
+      { book: "FF3", unit: "Unit 15", en: "next week", zh: "下週" },
+      { book: "FF3", unit: "Unit 15", en: "water sports", zh: "水上活動" },
+      { book: "FF3", unit: "Unit 15", en: "seafood", zh: "海鮮" },
+      { book: "FF3", unit: "Unit 15", en: "history", zh: "歷史" },
+      { book: "FF3", unit: "Unit 15", en: "photo", zh: "照片" },
+      { book: "FF3", unit: "Unit 15", en: "sunny", zh: "晴朗的" },
+      { book: "FF3", unit: "Unit 15", en: "beach", zh: "海邊" },
+      { book: "FF3", unit: "Unit 15", en: "restaurant", zh: "餐廳" },
+      { book: "FF3", unit: "Unit 15", en: "present", zh: "禮物" },
+
+      // Side by Side 1 - Unit 1
+      { book: "SBS1", unit: "Unit 1", en: "number", zh: "數字" },
+      { book: "SBS1", unit: "Unit 1", en: "name", zh: "名字" },
+      { book: "SBS1", unit: "Unit 1", en: "address", zh: "地址" },
+      { book: "SBS1", unit: "Unit 1", en: "email address", zh: "電子郵件信箱" },
+      { book: "SBS1", unit: "Unit 1", en: "telephone", zh: "電話號碼" },
+      { book: "SBS1", unit: "Unit 1", en: "phone number", zh: "電話號碼" },
+      { book: "SBS1", unit: "Unit 1", en: "fax number", zh: "傳真號碼" },
+      { book: "SBS1", unit: "Unit 1", en: "street", zh: "街道" },
+      { book: "SBS1", unit: "Unit 1", en: "famous", zh: "有名的" },
+      { book: "SBS1", unit: "Unit 1", en: "actress", zh: "女演員" },
+      { book: "SBS1", unit: "Unit 1", en: "athlete", zh: "運動員" },
+      { book: "SBS1", unit: "Unit 1", en: "president", zh: "總統" },
+      { book: "SBS1", unit: "Unit 1", en: "prime minister", zh: "首相" },
+      { book: "SBS1", unit: "Unit 1", en: "leader", zh: "領導者" },
+      { book: "SBS1", unit: "Unit 1", en: "social security", zh: "社會安全號碼" },
+      { book: "SBS1", unit: "Unit 1", en: "license", zh: "駕照" },
+      { book: "SBS1", unit: "Unit 1", en: "apartment", zh: "公寓" },
+      { book: "SBS1", unit: "Unit 1", en: "last name", zh: "姓" },
+      { book: "SBS1", unit: "Unit 1", en: "first name", zh: "名" },
+
+      // SBS1 Unit 2
+      { book: "SBS1", unit: "Unit 2", en: "pen", zh: "筆" },
+      { book: "SBS1", unit: "Unit 2", en: "pencil", zh: "鉛筆" },
+      { book: "SBS1", unit: "Unit 2", en: "book", zh: "書" },
+      { book: "SBS1", unit: "Unit 2", en: "desk", zh: "書桌" },
+      { book: "SBS1", unit: "Unit 2", en: "bank", zh: "銀行" },
+      { book: "SBS1", unit: "Unit 2", en: "post office", zh: "郵局" },
+      { book: "SBS1", unit: "Unit 2", en: "living room", zh: "客廳" },
+      { book: "SBS1", unit: "Unit 2", en: "dining room", zh: "飯廳" },
+      { book: "SBS1", unit: "Unit 2", en: "bedroom", zh: "臥房" },
+      { book: "SBS1", unit: "Unit 2", en: "bathroom", zh: "浴室" },
+      { book: "SBS1", unit: "Unit 2", en: "classroom", zh: "教室" },
+      { book: "SBS1", unit: "Unit 2", en: "bookshelf", zh: "書架" },
+      { book: "SBS1", unit: "Unit 2", en: "globe", zh: "地球儀" },
+      { book: "SBS1", unit: "Unit 2", en: "map", zh: "地圖" },
+      { book: "SBS1", unit: "Unit 2", en: "board", zh: "黑板；白板" },
+      { book: "SBS1", unit: "Unit 2", en: "clock", zh: "時鐘" },
+      { book: "SBS1", unit: "Unit 2", en: "bulletin board", zh: "公佈欄" },
+      { book: "SBS1", unit: "Unit 2", en: "absent", zh: "缺席的" },
+      { book: "SBS1", unit: "Unit 2", en: "hospital", zh: "醫院" },
+      { book: "SBS1", unit: "Unit 2", en: "dentist", zh: "牙醫" },
+      { book: "SBS1", unit: "Unit 2", en: "shame", zh: "遺憾" },
+      { book: "SBS1", unit: "Unit 2", en: "social security office", zh: "社會安全辦事處" },
+      { book: "SBS1", unit: "Unit 2", en: "except", zh: "除了…之外" },
+
+      // SBS1 Unit 3
+      { book: "SBS1", unit: "Unit 3", en: "eat", zh: "吃" },
+      { book: "SBS1", unit: "Unit 3", en: "drink", zh: "喝" },
+      { book: "SBS1", unit: "Unit 3", en: "read", zh: "閱讀" },
+      { book: "SBS1", unit: "Unit 3", en: "study", zh: "研讀" },
+      { book: "SBS1", unit: "Unit 3", en: "teach", zh: "教學" },
+      { book: "SBS1", unit: "Unit 3", en: "sing", zh: "唱歌" },
+      { book: "SBS1", unit: "Unit 3", en: "play cards", zh: "玩牌" },
+      { book: "SBS1", unit: "Unit 3", en: "play baseball", zh: "打棒球" },
+      { book: "SBS1", unit: "Unit 3", en: "lunch", zh: "午餐" },
+      { book: "SBS1", unit: "Unit 3", en: "dinner", zh: "晚餐" },
+      { book: "SBS1", unit: "Unit 3", en: "cafeteria", zh: "自助餐廳" },
+      { book: "SBS1", unit: "Unit 3", en: "English", zh: "英文" },
+      { book: "SBS1", unit: "Unit 3", en: "mathematics", zh: "數學" },
+      { book: "SBS1", unit: "Unit 3", en: "newspaper", zh: "報紙" },
+      { book: "SBS1", unit: "Unit 3", en: "radio", zh: "收音機" },
+      { book: "SBS1", unit: "Unit 3", en: "lemonade", zh: "檸檬水" },
+
+      // SBS1 Unit 4
+      { book: "SBS1", unit: "Unit 4", en: "feed", zh: "餵養" },
+      { book: "SBS1", unit: "Unit 4", en: "fix", zh: "修理" },
+      { book: "SBS1", unit: "Unit 4", en: "wash", zh: "洗" },
+      { book: "SBS1", unit: "Unit 4", en: "room", zh: "房間" },
+      { book: "SBS1", unit: "Unit 4", en: "busy", zh: "忙碌的" },
+      { book: "SBS1", unit: "Unit 4", en: "homework", zh: "作業" },
+      { book: "SBS1", unit: "Unit 4", en: "clothes", zh: "衣服" },
+      { book: "SBS1", unit: "Unit 4", en: "exercise", zh: "運動" },
+      { book: "SBS1", unit: "Unit 4", en: "bicycle", zh: "腳踏車" },
+      { book: "SBS1", unit: "Unit 4", en: "window", zh: "窗戶" },
+      { book: "SBS1", unit: "Unit 4", en: "e-mail", zh: "電子郵件" },
+      { book: "SBS1", unit: "Unit 4", en: "health club", zh: "健身中心" },
+      { book: "SBS1", unit: "Unit 4", en: "of course", zh: "當然" },
+      { book: "SBS1", unit: "Unit 4", en: "neighbor", zh: "鄰居" },
+      { book: "SBS1", unit: "Unit 4", en: "watch", zh: "看" },
+
+      // SBS1 Unit 5
+      { book: "SBS1", unit: "Unit 5", en: "fat", zh: "胖的" },
+      { book: "SBS1", unit: "Unit 5", en: "thin", zh: "瘦的" },
+      { book: "SBS1", unit: "Unit 5", en: "new", zh: "新的" },
+      { book: "SBS1", unit: "Unit 5", en: "married", zh: "已婚的" },
+      { book: "SBS1", unit: "Unit 5", en: "single", zh: "單身的" },
+      { book: "SBS1", unit: "Unit 5", en: "large", zh: "大的" },
+      { book: "SBS1", unit: "Unit 5", en: "noisy", zh: "吵鬧的" },
+      { book: "SBS1", unit: "Unit 5", en: "loud", zh: "大聲的" },
+      { book: "SBS1", unit: "Unit 5", en: "expensive", zh: "昂貴的" },
+      { book: "SBS1", unit: "Unit 5", en: "cheap", zh: "便宜的" },
+      { book: "SBS1", unit: "Unit 5", en: "rich", zh: "富有的" },
+      { book: "SBS1", unit: "Unit 5", en: "poor", zh: "貧窮的" },
+      { book: "SBS1", unit: "Unit 5", en: "food", zh: "食物" },
+      { book: "SBS1", unit: "Unit 5", en: "question", zh: "問題" },
+      { book: "SBS1", unit: "Unit 5", en: "chapter", zh: "章節" },
+      { book: "SBS1", unit: "Unit 5", en: "Santa Claus", zh: "聖誕老人" },
+      { book: "SBS1", unit: "Unit 5", en: "cloudy", zh: "陰天的" },
+      { book: "SBS1", unit: "Unit 5", en: "rainy", zh: "下雨的" },
+      { book: "SBS1", unit: "Unit 5", en: "snowy", zh: "下雪的" },
+      { book: "SBS1", unit: "Unit 5", en: "hot", zh: "熱的" },
+      { book: "SBS1", unit: "Unit 5", en: "cold", zh: "寒冷的" },
+      { book: "SBS1", unit: "Unit 5", en: "time", zh: "時間" },
+      { book: "SBS1", unit: "Unit 5", en: "royal", zh: "皇家" },
+      { book: "SBS1", unit: "Unit 5", en: "sludge", zh: "泥漿；汙泥" },
+      { book: "SBS1", unit: "Unit 5", en: "hotel", zh: "飯店" },
+      { book: "SBS1", unit: "Unit 5", en: "truth", zh: "真相" },
+      { book: "SBS1", unit: "Unit 5", en: "problem", zh: "問題" },
+      { book: "SBS1", unit: "Unit 5", en: "bored", zh: "無聊的" },
+      { book: "SBS1", unit: "Unit 5", en: "tic tac toe", zh: "井字遊戲" },
+      { book: "SBS1", unit: "Unit 5", en: "clinic", zh: "診所" },
+      { book: "SBS1", unit: "Unit 5", en: "stomach", zh: "胃" },
+      { book: "SBS1", unit: "Unit 5", en: "other", zh: "其他的" },
+      { book: "SBS1", unit: "Unit 5", en: "repairperson", zh: "修理工人" },
+
+      // SBS1 Unit 6
+      { book: "SBS1", unit: "Unit 6", en: "wife", zh: "妻子" },
+      { book: "SBS1", unit: "Unit 6", en: "husband", zh: "丈夫" },
+      { book: "SBS1", unit: "Unit 6", en: "parents", zh: "父母" },
+      { book: "SBS1", unit: "Unit 6", en: "mother", zh: "母親" },
+      { book: "SBS1", unit: "Unit 6", en: "father", zh: "父親" },
+      { book: "SBS1", unit: "Unit 6", en: "daughter", zh: "女兒" },
+      { book: "SBS1", unit: "Unit 6", en: "son", zh: "兒子" },
+      { book: "SBS1", unit: "Unit 6", en: "grandparents", zh: "祖父母" },
+      { book: "SBS1", unit: "Unit 6", en: "grandmother", zh: "祖母" },
+      { book: "SBS1", unit: "Unit 6", en: "grandfather", zh: "祖父" },
+      { book: "SBS1", unit: "Unit 6", en: "grandchildren", zh: "孫子女們" },
+      { book: "SBS1", unit: "Unit 6", en: "granddaughter", zh: "孫女" },
+      { book: "SBS1", unit: "Unit 6", en: "grandson", zh: "孫子" },
+      { book: "SBS1", unit: "Unit 6", en: "niece", zh: "姪女；外甥女" },
+      { book: "SBS1", unit: "Unit 6", en: "nephew", zh: "姪子；外甥子" },
+      { book: "SBS1", unit: "Unit 6", en: "Eiffel Tower", zh: "艾菲爾鐵塔" },
+      { book: "SBS1", unit: "Unit 6", en: "sofa", zh: "沙發" },
+      { book: "SBS1", unit: "Unit 6", en: "bake", zh: "烘烤" },
+      { book: "SBS1", unit: "Unit 6", en: "White House", zh: "白宮" },
+      { book: "SBS1", unit: "Unit 6", en: "guitar", zh: "吉他" },
+      { book: "SBS1", unit: "Unit 6", en: "act", zh: "演戲" },
+      { book: "SBS1", unit: "Unit 6", en: "dance", zh: "跳舞" },
+      { book: "SBS1", unit: "Unit 6", en: "party", zh: "舞會" },
+      { book: "SBS1", unit: "Unit 6", en: "photograph", zh: "照片" },
+      { book: "SBS1", unit: "Unit 6", en: "bench", zh: "長凳" },
+      { book: "SBS1", unit: "Unit 6", en: "vacuum", zh: "吸地" },
+      { book: "SBS1", unit: "Unit 6", en: "rug", zh: "地毯" },
+      { book: "SBS1", unit: "Unit 6", en: "drum", zh: "鼓" },
+      { book: "SBS1", unit: "Unit 6", en: "bark", zh: "吠叫" },
+      { book: "SBS1", unit: "Unit 6", en: "argument", zh: "爭吵" },
+      { book: "SBS1", unit: "Unit 6", en: "tired", zh: "疲累的" },
+      { book: "SBS1", unit: "Unit 6", en: "wonderful", zh: "很棒的" },
+      { book: "SBS1", unit: "Unit 6", en: "fireplace", zh: "火爐" },
+      { book: "SBS1", unit: "Unit 6", en: "gown", zh: "長袍" },
+      { book: "SBS1", unit: "Unit 6", en: "sentimental", zh: "多愁善感的" },
+      { book: "SBS1", unit: "Unit 6", en: "popular", zh: "受歡迎的" },
+      { book: "SBS1", unit: "Unit 6", en: "corner", zh: "角落" },
+
+      // SBS1 Unit 7
+      { book: "SBS1", unit: "Unit 7", en: "bakery", zh: "麵包店" },
+      { book: "SBS1", unit: "Unit 7", en: "barber shop", zh: "理髮店" },
+      { book: "SBS1", unit: "Unit 7", en: "bookstore", zh: "書店" },
+      { book: "SBS1", unit: "Unit 7", en: "bus station", zh: "公車站" },
+      { book: "SBS1", unit: "Unit 7", en: "department", zh: "百貨公司" },
+      { book: "SBS1", unit: "Unit 7", en: "drug store", zh: "藥妝店" },
+      { book: "SBS1", unit: "Unit 7", en: "hair salon", zh: "美髮沙龍" },
+      { book: "SBS1", unit: "Unit 7", en: "laundromat", zh: "自助洗衣店" },
+      { book: "SBS1", unit: "Unit 7", en: "school", zh: "學校" },
+      { book: "SBS1", unit: "Unit 7", en: "train station", zh: "火車站" },
+      { book: "SBS1", unit: "Unit 7", en: "video store", zh: "錄影帶店" },
+      { book: "SBS1", unit: "Unit 7", en: "next to", zh: "緊鄰著" },
+      { book: "SBS1", unit: "Unit 7", en: "across from", zh: "在…對面" },
+      { book: "SBS1", unit: "Unit 7", en: "around the corner from", zh: "在轉角…附近" },
+      { book: "SBS1", unit: "Unit 7", en: "excuse", zh: "原諒；藉口" },
+      { book: "SBS1", unit: "Unit 7", en: "neighborhood", zh: "鄰近地區" },
+      { book: "SBS1", unit: "Unit 7", en: "avenue", zh: "大道" },
+      { book: "SBS1", unit: "Unit 7", en: "central", zh: "中心的" },
+      { book: "SBS1", unit: "Unit 7", en: "main", zh: "主要的" },
+      { book: "SBS1", unit: "Unit 7", en: "stove", zh: "爐子" },
+      { book: "SBS1", unit: "Unit 7", en: "refrigerator", zh: "冰箱" },
+      { book: "SBS1", unit: "Unit 7", en: "fire escape", zh: "逃生梯" },
+      { book: "SBS1", unit: "Unit 7", en: "closet", zh: "衣櫥" },
+      { book: "SBS1", unit: "Unit 7", en: "elevator", zh: "電梯" },
+      { book: "SBS1", unit: "Unit 7", en: "air conditioner", zh: "冷氣機" },
+      { book: "SBS1", unit: "Unit 7", en: "superintendent", zh: "管理員" },
+      { book: "SBS1", unit: "Unit 7", en: "bus stop", zh: "公車站" },
+      { book: "SBS1", unit: "Unit 7", en: "roof", zh: "屋頂" },
+      { book: "SBS1", unit: "Unit 7", en: "mice", zh: "老鼠（複數）" },
+      { book: "SBS1", unit: "Unit 7", en: "washing machine", zh: "洗衣機" },
+      { book: "SBS1", unit: "Unit 7", en: "half", zh: "一半" },
+      { book: "SBS1", unit: "Unit 7", en: "cockroach", zh: "蟑螂" },
+      { book: "SBS1", unit: "Unit 7", en: "almost", zh: "幾乎" },
+      { book: "SBS1", unit: "Unit 7", en: "outside", zh: "外面" },
+      { book: "SBS1", unit: "Unit 7", en: "clothing store", zh: "服飾店" },
+      { book: "SBS1", unit: "Unit 7", en: "men", zh: "男人（複數）" },
+      { book: "SBS1", unit: "Unit 7", en: "women", zh: "女人（複數）" },
+      { book: "SBS1", unit: "Unit 7", en: "even", zh: "甚至" },
+      { book: "SBS1", unit: "Unit 7", en: "owner", zh: "老闆" },
+      { book: "SBS1", unit: "Unit 7", en: "center", zh: "中心" },
+      { book: "SBS1", unit: "Unit 7", en: "upset", zh: "沮喪的" },
+      { book: "SBS1", unit: "Unit 7", en: "convenient", zh: "方便的" },
+      { book: "SBS1", unit: "Unit 7", en: "noise", zh: "噪音" },
+      { book: "SBS1", unit: "Unit 7", en: "sidewalk", zh: "人行道" },
+      { book: "SBS1", unit: "Unit 7", en: "however", zh: "然而" },
+
+      // SBS1 Unit 8
+      { book: "SBS1", unit: "Unit 8", en: "shirt", zh: "襯衫" },
+      { book: "SBS1", unit: "Unit 8", en: "dress", zh: "洋裝" },
+      { book: "SBS1", unit: "Unit 8", en: "skirt", zh: "短裙" },
+      { book: "SBS1", unit: "Unit 8", en: "blouse", zh: "女用襯衫" },
+      { book: "SBS1", unit: "Unit 8", en: "suit", zh: "西裝" },
+      { book: "SBS1", unit: "Unit 8", en: "tie", zh: "領帶" },
+      { book: "SBS1", unit: "Unit 8", en: "belt", zh: "皮帶" },
+      { book: "SBS1", unit: "Unit 8", en: "sweater", zh: "毛衣" },
+      { book: "SBS1", unit: "Unit 8", en: "pants", zh: "長褲（複數）" },
+      { book: "SBS1", unit: "Unit 8", en: "jeans", zh: "牛仔褲（複數）" },
+      { book: "SBS1", unit: "Unit 8", en: "pajamas", zh: "睡衣" },
+      { book: "SBS1", unit: "Unit 8", en: "shoe", zh: "鞋子" },
+      { book: "SBS1", unit: "Unit 8", en: "sock", zh: "襪子" },
+      { book: "SBS1", unit: "Unit 8", en: "earring", zh: "耳環" },
+      { book: "SBS1", unit: "Unit 8", en: "necklace", zh: "項鍊" },
+      { book: "SBS1", unit: "Unit 8", en: "bracelet", zh: "手鍊" },
+      { book: "SBS1", unit: "Unit 8", en: "briefcase", zh: "公事包" },
+      { book: "SBS1", unit: "Unit 8", en: "stocking", zh: "長襪" },
+      { book: "SBS1", unit: "Unit 8", en: "glove", zh: "手套" },
+      { book: "SBS1", unit: "Unit 8", en: "purse", zh: "女皮包" },
+      { book: "SBS1", unit: "Unit 8", en: "pocketbook", zh: "女皮包；手提包" },
+      { book: "SBS1", unit: "Unit 8", en: "glasses", zh: "眼鏡（複數）" },
+      { book: "SBS1", unit: "Unit 8", en: "umbrella", zh: "雨傘" },
+      { book: "SBS1", unit: "Unit 8", en: "mitten", zh: "無指手套" },
+      { book: "SBS1", unit: "Unit 8", en: "there", zh: "那裡" },
+      { book: "SBS1", unit: "Unit 8", en: "look for", zh: "找尋" },
+      { book: "SBS1", unit: "Unit 8", en: "red", zh: "紅色" },
+      { book: "SBS1", unit: "Unit 8", en: "yellow", zh: "黃色" },
+      { book: "SBS1", unit: "Unit 8", en: "purple", zh: "紫色" },
+      { book: "SBS1", unit: "Unit 8", en: "silver", zh: "銀色" },
+      { book: "SBS1", unit: "Unit 8", en: "pink", zh: "粉紅色" },
+      { book: "SBS1", unit: "Unit 8", en: "gold", zh: "金色" },
+      { book: "SBS1", unit: "Unit 8", en: "striped", zh: "條紋的" },
+      { book: "SBS1", unit: "Unit 8", en: "polka dot", zh: "圓點的" },
+      { book: "SBS1", unit: "Unit 8", en: "pair", zh: "雙" },
+      { book: "SBS1", unit: "Unit 8", en: "guess", zh: "猜" },
+      { book: "SBS1", unit: "Unit 8", en: "mistake", zh: "錯誤" },
+      { book: "SBS1", unit: "Unit 8", en: "sure", zh: "當然" },
+      { book: "SBS1", unit: "Unit 8", en: "dirty", zh: "骯髒的" },
+      { book: "SBS1", unit: "Unit 8", en: "something", zh: "某件事物" },
+      { book: "SBS1", unit: "Unit 8", en: "nothing", zh: "沒東西" },
+      { book: "SBS1", unit: "Unit 8", en: "dry cleaner's", zh: "乾洗店" },
+      { book: "SBS1", unit: "Unit 8", en: "ripped", zh: "撕破的" },
+      { book: "SBS1", unit: "Unit 8", en: "clothesline", zh: "曬衣繩" },
+      { book: "SBS1", unit: "Unit 8", en: "empty", zh: "空的" },
+      { book: "SBS1", unit: "Unit 8", en: "holiday", zh: "假日" },
+      { book: "SBS1", unit: "Unit 8", en: "gift", zh: "禮物" },
+      { book: "SBS1", unit: "Unit 8", en: "trouble", zh: "麻煩" },
+      { book: "SBS1", unit: "Unit 8", en: "raincoat", zh: "雨衣" },
+      { book: "SBS1", unit: "Unit 8", en: "cotton", zh: "棉花" },
+      { book: "SBS1", unit: "Unit 8", en: "wool", zh: "羊毛的" },
+      { book: "SBS1", unit: "Unit 8", en: "inexpensive", zh: "不貴的" },
+      { book: "SBS1", unit: "Unit 8", en: "leather", zh: "皮革的" },
+      { book: "SBS1", unit: "Unit 8", en: "vinyl", zh: "塑膠皮" },
+      { book: "SBS1", unit: "Unit 8", en: "frustrated", zh: "洩氣的" },
+
+      // SBS1 Unit 9
+      { book: "SBS1", unit: "Unit 9", en: "drive", zh: "駕駛" },
+      { book: "SBS1", unit: "Unit 9", en: "sell", zh: "賣" },
+      { book: "SBS1", unit: "Unit 9", en: "speak", zh: "說（語言）" },
+      { book: "SBS1", unit: "Unit 9", en: "language", zh: "語言" },
+      { book: "SBS1", unit: "Unit 9", en: "song", zh: "歌曲" },
+      { book: "SBS1", unit: "Unit 9", en: "TV show", zh: "電視節目" },
+      { book: "SBS1", unit: "Unit 9", en: "Italian", zh: "義大利人" },
+      { book: "SBS1", unit: "Unit 9", en: "Puerto Rican", zh: "波多黎各人" },
+      { book: "SBS1", unit: "Unit 9", en: "Japanese", zh: "日本人" },
+      { book: "SBS1", unit: "Unit 9", en: "French", zh: "法國人" },
+      { book: "SBS1", unit: "Unit 9", en: "German", zh: "德國人" },
+      { book: "SBS1", unit: "Unit 9", en: "Korean", zh: "韓國人" },
+      { book: "SBS1", unit: "Unit 9", en: "Russian", zh: "俄羅斯人" },
+      { book: "SBS1", unit: "Unit 9", en: "Greek", zh: "希臘人" },
+      { book: "SBS1", unit: "Unit 9", en: "Chinese", zh: "中國人" },
+      { book: "SBS1", unit: "Unit 9", en: "Portuguese", zh: "葡萄牙人" },
+      { book: "SBS1", unit: "Unit 9", en: "Brazilian", zh: "巴西人" },
+      { book: "SBS1", unit: "Unit 9", en: "Arabic", zh: "阿拉伯人" },
+      { book: "SBS1", unit: "Unit 9", en: "Egyptian", zh: "埃及人" },
+      { book: "SBS1", unit: "Unit 9", en: "London", zh: "倫敦" },
+      { book: "SBS1", unit: "Unit 9", en: "Boston", zh: "波士頓" },
+      { book: "SBS1", unit: "Unit 9", en: "Washington D.C.", zh: "華盛頓特區" },
+      { book: "SBS1", unit: "Unit 9", en: "Buffalo", zh: "水牛城" },
+      { book: "SBS1", unit: "Unit 9", en: "Honolulu", zh: "檀香山" },
+      { book: "SBS1", unit: "Unit 9", en: "Tampa", zh: "坦帕" },
+      { book: "SBS1", unit: "Unit 9", en: "Cleveland", zh: "克利夫蘭" },
+      { book: "SBS1", unit: "Unit 9", en: "San Diego", zh: "聖地牙哥" },
+      { book: "SBS1", unit: "Unit 9", en: "Vancouver", zh: "溫哥華" },
+      { book: "SBS1", unit: "Unit 9", en: "violin", zh: "小提琴" },
+      { book: "SBS1", unit: "Unit 9", en: "usually", zh: "通常" },
+      { book: "SBS1", unit: "Unit 9", en: "program", zh: "節目" },
+      { book: "SBS1", unit: "Unit 9", en: "grocery store", zh: "雜貨店" },
+      { book: "SBS1", unit: "Unit 9", en: "friend", zh: "朋友" },
+      { book: "SBS1", unit: "Unit 9", en: "life", zh: "生活" },
+      { book: "SBS1", unit: "Unit 9", en: "suburb", zh: "郊區" },
+      { book: "SBS1", unit: "Unit 9", en: "suburban", zh: "郊區的" },
+      { book: "SBS1", unit: "Unit 9", en: "weekend", zh: "週末" },
+      { book: "SBS1", unit: "Unit 9", en: "afraid", zh: "害怕的" },
+      { book: "SBS1", unit: "Unit 9", en: "forget", zh: "忘記" },
+      { book: "SBS1", unit: "Unit 9", en: "culture", zh: "文化" },
+
+      // SBS1 Unit 10
+      { book: "SBS1", unit: "Unit 10", en: "Sunday", zh: "星期日" },
+      { book: "SBS1", unit: "Unit 10", en: "Tuesday", zh: "星期二" },
+      { book: "SBS1", unit: "Unit 10", en: "Wednesday", zh: "星期三" },
+      { book: "SBS1", unit: "Unit 10", en: "Thursday", zh: "星期四" },
+      { book: "SBS1", unit: "Unit 10", en: "Friday", zh: "星期五" },
+      { book: "SBS1", unit: "Unit 10", en: "Saturday", zh: "星期六" },
+      { book: "SBS1", unit: "Unit 10", en: "baby-sit", zh: "當保母" },
+      { book: "SBS1", unit: "Unit 10", en: "do yoga", zh: "做瑜珈" },
+      { book: "SBS1", unit: "Unit 10", en: "go dancing", zh: "去跳舞" },
+      { book: "SBS1", unit: "Unit 10", en: "jog", zh: "慢跑" },
+      { book: "SBS1", unit: "Unit 10", en: "ride", zh: "騎" },
+      { book: "SBS1", unit: "Unit 10", en: "see a movie", zh: "看電影" },
+      { book: "SBS1", unit: "Unit 10", en: "see a play", zh: "看戲劇" },
+      { book: "SBS1", unit: "Unit 10", en: "international", zh: "國際的" },
+      { book: "SBS1", unit: "Unit 10", en: "kind", zh: "種類" },
+      { book: "SBS1", unit: "Unit 10", en: "Ethiopian", zh: "衣索比亞的" },
+      { book: "SBS1", unit: "Unit 10", en: "Thai", zh: "泰國的" },
+      { book: "SBS1", unit: "Unit 10", en: "Vietnamese", zh: "越南的" },
+      { book: "SBS1", unit: "Unit 10", en: "Mexican", zh: "墨西哥的" },
+      { book: "SBS1", unit: "Unit 10", en: "athletic", zh: "愛運動的" },
+      { book: "SBS1", unit: "Unit 10", en: "activity", zh: "活動" },
+      { book: "SBS1", unit: "Unit 10", en: "choir", zh: "合唱團" },
+      { book: "SBS1", unit: "Unit 10", en: "orchestra", zh: "管弦樂團" },
+      { book: "SBS1", unit: "Unit 10", en: "active", zh: "活躍的" },
+      { book: "SBS1", unit: "Unit 10", en: "karate", zh: "空手道" },
+      { book: "SBS1", unit: "Unit 10", en: "important", zh: "重要的" },
+      { book: "SBS1", unit: "Unit 10", en: "during", zh: "在…期間" },
+      { book: "SBS1", unit: "Unit 10", en: "much", zh: "許多" },
+      { book: "SBS1", unit: "Unit 10", en: "spend", zh: "花錢/時間" },
+      { book: "SBS1", unit: "Unit 10", en: "alone", zh: "獨自" },
+      { book: "SBS1", unit: "Unit 10", en: "church", zh: "教堂" },
+      { book: "SBS1", unit: "Unit 10", en: "musical", zh: "音樂的" },
+      { book: "SBS1", unit: "Unit 10", en: "outgoing", zh: "外向的" },
+      { book: "SBS1", unit: "Unit 10", en: "person", zh: "人" },
+      { book: "SBS1", unit: "Unit 10", en: "often", zh: "經常" },
+      { book: "SBS1", unit: "Unit 10", en: "experiment", zh: "實驗" },
+      { book: "SBS1", unit: "Unit 10", en: "television", zh: "電視" },
+      { book: "SBS1", unit: "Unit 10", en: "reporter", zh: "記者" },
+      { book: "SBS1", unit: "Unit 10", en: "travel", zh: "旅行" },
+      { book: "SBS1", unit: "Unit 10", en: "conversation", zh: "對話；會話" },
+      { book: "SBS1", unit: "Unit 10", en: "unfortunately", zh: "不幸地" },
+
+      // SBS1 Unit 11
+      { book: "SBS1", unit: "Unit 11", en: "year", zh: "年" },
+      { book: "SBS1", unit: "Unit 11", en: "month", zh: "月" },
+      { book: "SBS1", unit: "Unit 11", en: "day", zh: "天；日子" },
+      { book: "SBS1", unit: "Unit 11", en: "evening", zh: "傍晚" },
+      { book: "SBS1", unit: "Unit 11", en: "boyfriend", zh: "男朋友" },
+      { book: "SBS1", unit: "Unit 11", en: "boss", zh: "老闆" },
+      { book: "SBS1", unit: "Unit 11", en: "think about", zh: "想到" },
+      { book: "SBS1", unit: "Unit 11", en: "rarely", zh: "很少" },
+      { book: "SBS1", unit: "Unit 11", en: "office", zh: "辦公室" },
+      { book: "SBS1", unit: "Unit 11", en: "news", zh: "新聞" },
+      { book: "SBS1", unit: "Unit 11", en: "magazine", zh: "雜誌" },
+      { book: "SBS1", unit: "Unit 11", en: "girlfriend", zh: "女朋友" },
+      { book: "SBS1", unit: "Unit 11", en: "during the day", zh: "白天" },
+      { book: "SBS1", unit: "Unit 11", en: "escalator", zh: "手扶梯" },
+      { book: "SBS1", unit: "Unit 11", en: "curly", zh: "捲曲的" },
+      { book: "SBS1", unit: "Unit 11", en: "blond", zh: "金色的" },
+      { book: "SBS1", unit: "Unit 11", en: "antenna", zh: "天線" },
+      { book: "SBS1", unit: "Unit 11", en: "both", zh: "兩者都…" },
+      { book: "SBS1", unit: "Unit 11", en: "journalist", zh: "記者" },
+      { book: "SBS1", unit: "Unit 11", en: "scientist", zh: "科學家" },
+      { book: "SBS1", unit: "Unit 11", en: "laboratory", zh: "實驗室" },
+
+      // SBS1 Unit 12
+      { book: "SBS1", unit: "Unit 12", en: "thirsty", zh: "口渴的" },
+      { book: "SBS1", unit: "Unit 12", en: "sick", zh: "生病的" },
+      { book: "SBS1", unit: "Unit 12", en: "nervous", zh: "緊張的" },
+      { book: "SBS1", unit: "Unit 12", en: "embarrassed", zh: "尷尬的" },
+      { book: "SBS1", unit: "Unit 12", en: "bite his nails", zh: "咬他的指甲" },
+      { book: "SBS1", unit: "Unit 12", en: "shiver", zh: "顫抖" },
+      { book: "SBS1", unit: "Unit 12", en: "doctor", zh: "醫生" },
+      { book: "SBS1", unit: "Unit 12", en: "go bowling", zh: "打保齡球" },
+      { book: "SBS1", unit: "Unit 12", en: "employment", zh: "雇用" },
+      { book: "SBS1", unit: "Unit 12", en: "service", zh: "服務" },
+      { book: "SBS1", unit: "Unit 12", en: "reception", zh: "接待" },
+      { book: "SBS1", unit: "Unit 12", en: "hope", zh: "希望" },
+      { book: "SBS1", unit: "Unit 12", en: "find", zh: "發現" },
+      { book: "SBS1", unit: "Unit 12", en: "file", zh: "歸檔" },
+      { book: "SBS1", unit: "Unit 12", en: "software", zh: "軟體" },
+      { book: "SBS1", unit: "Unit 12", en: "repair", zh: "修理" },
+      { book: "SBS1", unit: "Unit 12", en: "lock", zh: "鎖" },
+      { book: "SBS1", unit: "Unit 12", en: "tool", zh: "工具" },
+      { book: "SBS1", unit: "Unit 12", en: "operate", zh: "運作" },
+      { book: "SBS1", unit: "Unit 12", en: "equipment", zh: "設備" },
+      { book: "SBS1", unit: "Unit 12", en: "build", zh: "建造" },
+      { book: "SBS1", unit: "Unit 12", en: "customer", zh: "客戶" },
+      { book: "SBS1", unit: "Unit 12", en: "inventory", zh: "盤點" },
+      { book: "SBS1", unit: "Unit 12", en: "luck", zh: "幸運" },
+      { book: "SBS1", unit: "Unit 12", en: "apply", zh: "申請" },
+      { book: "SBS1", unit: "Unit 12", en: "annoyed", zh: "煩躁的" },
+      { book: "SBS1", unit: "Unit 12", en: "motor vehicle department", zh: "監理所" },
+      { book: "SBS1", unit: "Unit 12", en: "pick up", zh: "領取" },
+      { book: "SBS1", unit: "Unit 12", en: "application", zh: "申請" },
+      { book: "SBS1", unit: "Unit 12", en: "form", zh: "表格" },
+      { book: "SBS1", unit: "Unit 12", en: "ask", zh: "問；要求" },
+      { book: "SBS1", unit: "Unit 12", en: "downtown", zh: "市中心" },
+      { book: "SBS1", unit: "Unit 12", en: "in person", zh: "親自" },
+      { book: "SBS1", unit: "Unit 12", en: "fill out", zh: "填寫" },
+      { book: "SBS1", unit: "Unit 12", en: "duplicate", zh: "副本的" },
+      { book: "SBS1", unit: "Unit 12", en: "ink", zh: "墨汁" },
+      { book: "SBS1", unit: "Unit 12", en: "script", zh: "草寫體；劇本" },
+      { book: "SBS1", unit: "Unit 12", en: "print", zh: "印刷字體（的）" },
+      { book: "SBS1", unit: "Unit 12", en: "also", zh: "也" },
+      { book: "SBS1", unit: "Unit 12", en: "attach", zh: "附加" },
+      { book: "SBS1", unit: "Unit 12", en: "submit", zh: "遞交" },
+      { book: "SBS1", unit: "Unit 12", en: "line", zh: "線；隊伍" },
+      { book: "SBS1", unit: "Unit 12", en: "pay", zh: "付錢" },
+      { book: "SBS1", unit: "Unit 12", en: "fee", zh: "費用" },
+      { book: "SBS1", unit: "Unit 12", en: "wait", zh: "等待" },
+      { book: "SBS1", unit: "Unit 12", en: "another", zh: "另一個" },
+      { book: "SBS1", unit: "Unit 12", en: "examination", zh: "檢查" },
+      { book: "SBS1", unit: "Unit 12", en: "believe", zh: "相信" },
+      { book: "SBS1", unit: "Unit 12", en: "written test", zh: "筆試" },
+      { book: "SBS1", unit: "Unit 12", en: "road", zh: "道路" },
+      { book: "SBS1", unit: "Unit 12", en: "turn", zh: "轉彎" },
+      { book: "SBS1", unit: "Unit 12", en: "U-turn", zh: "迴轉" },
+      { book: "SBS1", unit: "Unit 12", en: "crowded", zh: "擁擠的" },
+      { book: "SBS1", unit: "Unit 12", en: "no wonder", zh: "難怪" },
+
+      // SBS1 Unit 13
+      { book: "SBS1", unit: "Unit 13", en: "baker", zh: "烘焙師傅" },
+      { book: "SBS1", unit: "Unit 13", en: "chef", zh: "大廚" },
+      { book: "SBS1", unit: "Unit 13", en: "construction", zh: "建築工人" },
+      { book: "SBS1", unit: "Unit 13", en: "dancer", zh: "舞者" },
+      { book: "SBS1", unit: "Unit 13", en: "mechanic", zh: "技師（修車的人）" },
+      { book: "SBS1", unit: "Unit 13", en: "salesperson", zh: "銷售員" },
+      { book: "SBS1", unit: "Unit 13", en: "secretary", zh: "秘書" },
+      { book: "SBS1", unit: "Unit 13", en: "teacher", zh: "老師" },
+      { book: "SBS1", unit: "Unit 13", en: "truck driver", zh: "卡車駕駛" },
+      { book: "SBS1", unit: "Unit 13", en: "ski", zh: "滑雪" },
+      { book: "SBS1", unit: "Unit 13", en: "skate", zh: "溜冰" },
+      { book: "SBS1", unit: "Unit 13", en: "cash register", zh: "收銀機" },
+      { book: "SBS1", unit: "Unit 13", en: "trumpet", zh: "小喇叭" },
+      { book: "SBS1", unit: "Unit 13", en: "of course", zh: "當然" },
+      { book: "SBS1", unit: "Unit 13", en: "depressed", zh: "沮喪的" },
+      { book: "SBS1", unit: "Unit 13", en: "perspire", zh: "流汗" },
+      { book: "SBS1", unit: "Unit 13", en: "blush", zh: "臉紅" },
+      { book: "SBS1", unit: "Unit 13", en: "cover", zh: "覆蓋" },
+      { book: "SBS1", unit: "Unit 13", en: "back and forth", zh: "來回地；前後地" },
+      { book: "SBS1", unit: "Unit 13", en: "wash the dishes", zh: "洗碗盤" },
+      { book: "SBS1", unit: "Unit 13", en: "bathtub", zh: "浴缸" },
+      { book: "SBS1", unit: "Unit 13", en: "strange", zh: "奇怪的" },
+      { book: "SBS1", unit: "Unit 13", en: "sink", zh: "水槽" },
+      { book: "SBS1", unit: "Unit 13", en: "floor", zh: "地板" },
+      { book: "SBS1", unit: "Unit 13", en: "typewriter", zh: "打字機" },
+      { book: "SBS1", unit: "Unit 13", en: "sweep", zh: "掃" },
+      { book: "SBS1", unit: "Unit 13", en: "carpet", zh: "地毯" },
+      { book: "SBS1", unit: "Unit 13", en: "a staff of", zh: "一群（員工）" },
+      { book: "SBS1", unit: "Unit 13", en: "energetic", zh: "有活力的" },
+      { book: "SBS1", unit: "Unit 13", en: "employee", zh: "員工" },
+      { book: "SBS1", unit: "Unit 13", en: "nobody", zh: "沒人" },
+      { book: "SBS1", unit: "Unit 13", en: "as a result", zh: "所以" },
+      { book: "SBS1", unit: "Unit 13", en: "answer", zh: "接（電話）" },
+      { book: "SBS1", unit: "Unit 13", en: "receptionist", zh: "接待員" },
+      { book: "SBS1", unit: "Unit 13", en: "type", zh: "打字" },
+      { book: "SBS1", unit: "Unit 13", en: "letter", zh: "信件" },
+      { book: "SBS1", unit: "Unit 13", en: "flu", zh: "流行感冒" },
+      { book: "SBS1", unit: "Unit 13", en: "sort", zh: "分類" },
+      { book: "SBS1", unit: "Unit 13", en: "assistant", zh: "助理" },
+      { book: "SBS1", unit: "Unit 13", en: "custodian", zh: "管理員" },
+      { book: "SBS1", unit: "Unit 13", en: "strike", zh: "罷工" },
+      { book: "SBS1", unit: "Unit 13", en: "rush", zh: "匆忙" },
+      { book: "SBS1", unit: "Unit 13", en: "deliver", zh: "遞送" },
+      { book: "SBS1", unit: "Unit 13", en: "mail carrier", zh: "郵差" },
+      { book: "SBS1", unit: "Unit 13", en: "business", zh: "商家" },
+      { book: "SBS1", unit: "Unit 13", en: "police officer", zh: "警察" },
+      { book: "SBS1", unit: "Unit 13", en: "direct", zh: "指示（指揮）" },
+      { book: "SBS1", unit: "Unit 13", en: "traffic", zh: "交通" },
+      { book: "SBS1", unit: "Unit 13", en: "snowstorm", zh: "暴風雪" },
+      { book: "SBS1", unit: "Unit 13", en: "typical", zh: "典型的" },
+      { book: "SBS1", unit: "Unit 13", en: "in fact", zh: "事實上" },
+      { book: "SBS1", unit: "Unit 13", en: "unusual", zh: "不尋常的" },
+
+      // SBS1 Unit 14
+      { book: "SBS1", unit: "Unit 14", en: "fifteen", zh: "十五" },
+      { book: "SBS1", unit: "Unit 14", en: "quarter", zh: "四分之一" },
+      { book: "SBS1", unit: "Unit 14", en: "after", zh: "在…之後" },
+      { book: "SBS1", unit: "Unit 14", en: "past", zh: "過去的；經過的" },
+      { book: "SBS1", unit: "Unit 14", en: "autumn", zh: "秋季" },
+      { book: "SBS1", unit: "Unit 14", en: "doorbell", zh: "門鈴" },
+      { book: "SBS1", unit: "Unit 14", en: "immediately", zh: "立刻" },
+      { book: "SBS1", unit: "Unit 14", en: "at once", zh: "立刻" },
+      { book: "SBS1", unit: "Unit 14", en: "iron", zh: "熨（衣服）；鐵" },
+      { book: "SBS1", unit: "Unit 14", en: "plumber", zh: "水電工" },
+      { book: "SBS1", unit: "Unit 14", en: "forecast", zh: "氣象預報" },
+      { book: "SBS1", unit: "Unit 14", en: "according to", zh: "根據" },
+      { book: "SBS1", unit: "Unit 14", en: "picnic", zh: "野餐" },
+      { book: "SBS1", unit: "Unit 14", en: "go sailing", zh: "去航行" },
+      { book: "SBS1", unit: "Unit 14", en: "foggy", zh: "有霧的" },
+      { book: "SBS1", unit: "Unit 14", en: "clear", zh: "晴朗的" },
+      { book: "SBS1", unit: "Unit 14", en: "begin", zh: "開始" },
+      { book: "SBS1", unit: "Unit 14", en: "noon", zh: "正午" },
+      { book: "SBS1", unit: "Unit 14", en: "midnight", zh: "半夜" },
+      { book: "SBS1", unit: "Unit 14", en: "leave", zh: "離開" },
+      { book: "SBS1", unit: "Unit 14", en: "right now", zh: "馬上" },
+      { book: "SBS1", unit: "Unit 14", en: "right away", zh: "馬上" },
+      { book: "SBS1", unit: "Unit 14", en: "shave", zh: "刮鬍子" },
+      { book: "SBS1", unit: "Unit 14", en: "hurry", zh: "趕快" },
+      { book: "SBS1", unit: "Unit 14", en: "take a bath", zh: "泡澡" },
+      { book: "SBS1", unit: "Unit 14", en: "pack", zh: "打包" },
+      { book: "SBS1", unit: "Unit 14", en: "New Year's Eve", zh: "跨年夜" },
+      { book: "SBS1", unit: "Unit 14", en: "celebrate", zh: "慶祝" },
+      { book: "SBS1", unit: "Unit 14", en: "entire", zh: "整個；全部" },
+      { book: "SBS1", unit: "Unit 14", en: "high school", zh: "高中" },
+      { book: "SBS1", unit: "Unit 14", en: "college", zh: "學院；大學" },
+      { book: "SBS1", unit: "Unit 14", en: "save", zh: "拯救；儲存" },
+      { book: "SBS1", unit: "Unit 14", en: "used", zh: "用過的；二手的" },
+      { book: "SBS1", unit: "Unit 14", en: "look forward to", zh: "期待" },
+      { book: "SBS1", unit: "Unit 14", en: "fortune teller", zh: "算命師" },
+      { book: "SBS1", unit: "Unit 14", en: "wonder", zh: "想知道" },
+      { book: "SBS1", unit: "Unit 14", en: "future", zh: "未來" },
+      { book: "SBS1", unit: "Unit 14", en: "happen", zh: "發生" },
+      { book: "SBS1", unit: "Unit 14", en: "fall in love", zh: "墜入愛河" },
+      { book: "SBS1", unit: "Unit 14", en: "get married", zh: "結婚" },
+      { book: "SBS1", unit: "Unit 14", en: "trip", zh: "旅行" },
+      { book: "SBS1", unit: "Unit 14", en: "birthday", zh: "生日" },
+      { book: "SBS1", unit: "Unit 14", en: "fire", zh: "開除" },
+      { book: "SBS1", unit: "Unit 14", en: "salary", zh: "薪水" },
+      { book: "SBS1", unit: "Unit 14", en: "accident", zh: "意外事故" },
+      { book: "SBS1", unit: "Unit 14", en: "hurt", zh: "受傷的" },
+      { book: "SBS1", unit: "Unit 14", en: "win", zh: "贏" },
+      { book: "SBS1", unit: "Unit 14", en: "million", zh: "百萬" },
+      { book: "SBS1", unit: "Unit 14", en: "dollar", zh: "元" },
+      { book: "SBS1", unit: "Unit 14", en: "become", zh: "成為；變成" },
+      { book: "SBS1", unit: "Unit 14", en: "get a haircut", zh: "理髮" },
+      { book: "SBS1", unit: "Unit 14", en: "just in case", zh: "以防萬一" },
+
+      // SBS1 Unit 15
+      { book: "SBS1", unit: "Unit 15", en: "headache", zh: "頭痛" },
+      { book: "SBS1", unit: "Unit 15", en: "stomachache", zh: "胃痛；肚子痛" },
+      { book: "SBS1", unit: "Unit 15", en: "toothache", zh: "牙痛" },
+      { book: "SBS1", unit: "Unit 15", en: "backache", zh: "背痛" },
+      { book: "SBS1", unit: "Unit 15", en: "earache", zh: "耳朵痛" },
+      { book: "SBS1", unit: "Unit 15", en: "fever", zh: "發燒" },
+      { book: "SBS1", unit: "Unit 15", en: "cough", zh: "咳嗽" },
+      { book: "SBS1", unit: "Unit 15", en: "sore throat", zh: "喉嚨痛" },
+      { book: "SBS1", unit: "Unit 15", en: "feel", zh: "感覺" },
+      { book: "SBS1", unit: "Unit 15", en: "matter", zh: "事件" },
+      { book: "SBS1", unit: "Unit 15", en: "subway", zh: "地下鐵" },
+      { book: "SBS1", unit: "Unit 15", en: "miss", zh: "錯過" },
+      { book: "SBS1", unit: "Unit 15", en: "forgot", zh: "忘記（過去式）" },
+      { book: "SBS1", unit: "Unit 15", en: "thief", zh: "小偷" },
+      { book: "SBS1", unit: "Unit 15", en: "stole", zh: "偷（過去式）" },
+      { book: "SBS1", unit: "Unit 15", en: "met", zh: "遇見（過去式）" },
+      { book: "SBS1", unit: "Unit 15", en: "minute", zh: "分鐘" },
+      { book: "SBS1", unit: "Unit 15", en: "quick", zh: "快的" },
+      { book: "SBS1", unit: "Unit 15", en: "get off", zh: "下車" },
+      { book: "SBS1", unit: "Unit 15", en: "even though", zh: "儘管" },
+      { book: "SBS1", unit: "Unit 15", en: "supervisor", zh: "主任" },
+      { book: "SBS1", unit: "Unit 15", en: "on time", zh: "準時" },
+      { book: "SBS1", unit: "Unit 15", en: "invite", zh: "邀請" },
+      { book: "SBS1", unit: "Unit 15", en: "prepare", zh: "準備" },
+      { book: "SBS1", unit: "Unit 15", en: "fence", zh: "柵欄" },
+      { book: "SBS1", unit: "Unit 15", en: "front step", zh: "前梯" },
+      { book: "SBS1", unit: "Unit 15", en: "dust", zh: "撣灰塵" },
+      { book: "SBS1", unit: "Unit 15", en: "furniture", zh: "家具" },
+      { book: "SBS1", unit: "Unit 15", en: "spaghetti", zh: "義大利麵" },
+      { book: "SBS1", unit: "Unit 15", en: "dessert", zh: "點心" },
+      { book: "SBS1", unit: "Unit 15", en: "guest", zh: "客人" },
+      { book: "SBS1", unit: "Unit 15", en: "arrive", zh: "抵達" },
+      { book: "SBS1", unit: "Unit 15", en: "cracker", zh: "脆餅" },
+      { book: "SBS1", unit: "Unit 15", en: "serve", zh: "服務；提供" },
+      { book: "SBS1", unit: "Unit 15", en: "enjoy", zh: "享受；喜愛" },
+      { book: "SBS1", unit: "Unit 15", en: "meal", zh: "餐點" },
+      { book: "SBS1", unit: "Unit 15", en: "second", zh: "第二的" },
+
+      // SBS1 Unit 16
+      { book: "SBS1", unit: "Unit 16", en: "got up", zh: "起床（過去式）" },
+      { book: "SBS1", unit: "Unit 16", en: "took a shower", zh: "淋浴（過去式）" },
+      { book: "SBS1", unit: "Unit 16", en: "had breakfast", zh: "吃早餐（過去式）" },
+      { book: "SBS1", unit: "Unit 16", en: "read the newspaper", zh: "看報紙（過去式）" },
+      { book: "SBS1", unit: "Unit 16", en: "did exercise", zh: "做運動（過去式）" },
+      { book: "SBS1", unit: "Unit 16", en: "ate lunch", zh: "吃午餐（過去式）" },
+      { book: "SBS1", unit: "Unit 16", en: "drove to the supermarket", zh: "開車去超級市場（過去式）" },
+      { book: "SBS1", unit: "Unit 16", en: "bought groceries", zh: "買雜物（過去式）" },
+      { book: "SBS1", unit: "Unit 16", en: "made dinner", zh: "做晚餐（過去式）" },
+      { book: "SBS1", unit: "Unit 16", en: "wrote a letter", zh: "寫信（過去式）" },
+      { book: "SBS1", unit: "Unit 16", en: "saw a movie", zh: "看電影（過去式）" },
+      { book: "SBS1", unit: "Unit 16", en: "went to sleep", zh: "去睡覺（過去式）" },
+      { book: "SBS1", unit: "Unit 16", en: "elementary school", zh: "小學" },
+      { book: "SBS1", unit: "Unit 16", en: "assembly line", zh: "組裝生產線" },
+      { book: "SBS1", unit: "Unit 16", en: "factory", zh: "工廠" },
+      { book: "SBS1", unit: "Unit 16", en: "word", zh: "字" },
+      { book: "SBS1", unit: "Unit 16", en: "advertising", zh: "廣告業" },
+      { book: "SBS1", unit: "Unit 16", en: "commercial", zh: "商業；商業的" },
+      { book: "SBS1", unit: "Unit 16", en: "learn", zh: "學習" },
+      { book: "SBS1", unit: "Unit 16", en: "communicate", zh: "溝通；通訊" },
+      { book: "SBS1", unit: "Unit 16", en: "exciting", zh: "令人興奮的" },
+
+      // SBS1 Unit 17
+      { book: "SBS1", unit: "Unit 17", en: "full", zh: "飽足的" },
+      { book: "SBS1", unit: "Unit 17", en: "healthy", zh: "健康的" },
+      { book: "SBS1", unit: "Unit 17", en: "tiny", zh: "極小的" },
+      { book: "SBS1", unit: "Unit 17", en: "enormous", zh: "龐大的" },
+      { book: "SBS1", unit: "Unit 17", en: "dull", zh: "黯淡的" },
+      { book: "SBS1", unit: "Unit 17", en: "shiny", zh: "閃亮的" },
+      { book: "SBS1", unit: "Unit 17", en: "uncomfortable", zh: "不舒服的" },
+      { book: "SBS1", unit: "Unit 17", en: "before", zh: "在…之前；從前" },
+      { book: "SBS1", unit: "Unit 17", en: "were", zh: "是（過去式複數）" },
+      { book: "SBS1", unit: "Unit 17", en: "was", zh: "是（過去式單數）" },
+      { book: "SBS1", unit: "Unit 17", en: "vitamin", zh: "維他命" },
+      { book: "SBS1", unit: "Unit 17", en: "skim milk", zh: "脫脂牛奶" },
+      { book: "SBS1", unit: "Unit 17", en: "armchair", zh: "單人沙發" },
+      { book: "SBS1", unit: "Unit 17", en: "window cleaner", zh: "窗戶清潔劑" },
+      { book: "SBS1", unit: "Unit 17", en: "floor wax", zh: "地板打蠟劑" },
+      { book: "SBS1", unit: "Unit 17", en: "recommend", zh: "推薦" },
+      { book: "SBS1", unit: "Unit 17", en: "well", zh: "好地" },
+      { book: "SBS1", unit: "Unit 17", en: "born", zh: "出生" },
+      { book: "SBS1", unit: "Unit 17", en: "grew up", zh: "長大（過去式）" },
+      { book: "SBS1", unit: "Unit 17", en: "village", zh: "村莊" },
+      { book: "SBS1", unit: "Unit 17", en: "began", zh: "開始（過去式）" }
+    ];
+
+    // 去重複並加上唯一 ID
+    const VOCAB = [];
+    const seenKeys = new Set();
+    RAW_VOCAB.forEach((item, idx) => {
+      const key = `${item.book}|${item.unit}|${item.en.toLowerCase()}`;
+      if (!seenKeys.has(key)) {
+        seenKeys.add(key);
+        VOCAB.push({ id: `w_${idx}`, ...item });
+      }
+    });
+
+    const STORAGE_KEY = "spelling_star_app_v1";
+    let state = {
+      totalStars: 0,
+      combo: 0,
+      wrongIds: [],
+      selectedBook: "ALL",
+      selectedUnits: new Set(VOCAB.map(v => `${v.book}::${v.unit}`)),
+      includePhrases: true
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved) {
+        state.totalStars = Number(saved.totalStars) || 0;
+        state.combo = Number(saved.combo) || 0;
+        state.wrongIds = Array.isArray(saved.wrongIds) ? saved.wrongIds : [];
+        if (saved.selectedBook) state.selectedBook = saved.selectedBook;
+        if (Array.isArray(saved.selectedUnits) && saved.selectedUnits.length > 0) {
+          state.selectedUnits = new Set(saved.selectedUnits);
+        }
+        if (typeof saved.includePhrases === "boolean") {
+          state.includePhrases = saved.includePhrases;
+        }
+      }
+    } catch (e) {}
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        totalStars: state.totalStars,
+        combo: state.combo,
+        wrongIds: state.wrongIds,
+        selectedBook: state.selectedBook,
+        selectedUnits: Array.from(state.selectedUnits),
+        includePhrases: state.includePhrases
+      }));
+      updateStatsUI();
+    }
+
+    function updateStatsUI() {
+      document.getElementById("totalStars").textContent = state.totalStars;
+      document.getElementById("comboCount").textContent = state.combo;
+      document.getElementById("wrongPoolCount").textContent = state.wrongIds.length;
+    }
+
+    function isPhrase(en) {
+      return /\s+/.test(en.trim());
+    }
+
+    function getFilteredPool() {
+      return VOCAB.filter(item => {
+        const unitKey = `${item.book}::${item.unit}`;
+        if (!state.selectedUnits.has(unitKey)) return false;
+        if (!state.includePhrases && isPhrase(item.en)) return false;
+        return true;
+      });
+    }
+
+    function renderUnitChips() {
+      const grid = document.getElementById("unitGrid");
+      grid.innerHTML = "";
+      const units = [];
+      const seen = new Set();
+      VOCAB.forEach(item => {
+        if (state.selectedBook !== "ALL" && item.book !== state.selectedBook) return;
+        const key = `${item.book}::${item.unit}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          units.push({ key, book: item.book, unit: item.unit });
+        }
+      });
+
+      units.forEach(u => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const active = state.selectedUnits.has(u.key);
+        btn.className = `unit-chip ${active ? "selected" : ""}`;
+        btn.textContent = `${u.book === "FF3" ? "FF3" : "SBS1"} · ${u.unit}`;
+        btn.onclick = () => {
+          if (state.selectedUnits.has(u.key)) {
+            state.selectedUnits.delete(u.key);
+          } else {
+            state.selectedUnits.add(u.key);
+          }
+          renderUnitChips();
+          updatePoolSummary();
+          saveState();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function updatePoolSummary() {
+      const pool = getFilteredPool();
+      document.getElementById("poolSummary").textContent = `符合題數：${pool.length} 題（每局抽 20 題）`;
+    }
+
+    // 語音朗讀
+    function speakText(text, rate = 1.0) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = rate;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function formatSpelledLetters(word) {
+      return word
+        .replace(/[!.,?]/g, "")
+        .split("")
+        .map(ch => (ch === " " ? " / " : ch.toUpperCase()))
+        .join("-")
+        .replace(/-\s\/\s-/g, " / ");
+    }
+
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    // 測驗狀態
+    let quizQuestions = [];
+    let currentIndex = 0;
+    let sessionScore = 0;
+    let sessionRecords = [];
+    let answeredCurrent = false;
+
+    function startSession(customPool = null) {
+      let basePool = customPool || getFilteredPool();
+      if (!customPool && !state.includePhrases) {
+        basePool = basePool.filter(item => !isPhrase(item.en));
+      }
+      if (basePool.length === 0) {
+        alert("目前選擇的範圍沒有符合的題目，請調整單元或打開「包含片語與多字詞」開關。");
+        return;
+      }
+
+      // 優先挑錯題再補隨機題
+      const wrongSet = new Set(state.wrongIds);
+      const wrongItems = basePool.filter(v => wrongSet.has(v.id));
+      const otherItems = basePool.filter(v => !wrongSet.has(v.id));
+
+      const shuffle = arr => [...arr].sort(() => Math.random() - 0.5);
+      const combined = [...shuffle(wrongItems), ...shuffle(otherItems)];
+      quizQuestions = combined.slice(0, Math.min(20, combined.length));
+      quizQuestions = shuffle(quizQuestions);
+
+      currentIndex = 0;
+      sessionScore = 0;
+      sessionRecords = [];
+
+      document.getElementById("setupCard").classList.add("hidden");
+      document.getElementById("resultCard").classList.add("hidden");
+      document.getElementById("quizCard").classList.remove("hidden");
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answeredCurrent = false;
+      const q = quizQuestions[currentIndex];
+      const total = quizQuestions.length;
+
+      document.getElementById("qCounter").textContent = `第 ${currentIndex + 1} / ${total} 題`;
+      document.getElementById("sessionScore").textContent = sessionScore;
+      document.getElementById("progressFill").style.width = `${((currentIndex) / total) * 100}%`;
+
+      document.getElementById("qSourceTag").textContent =
+        `${q.book === "FF3" ? "Family and Friends 3" : "Side by Side 1"} · ${q.unit}`;
+      document.getElementById("qChinese").textContent = q.zh;
+      document.getElementById("qPromptText").textContent = `How do you spell "${q.en}"?`;
+      document.getElementById("hintOutput").textContent = "";
+      document.getElementById("targetSentence").textContent =
+        `"${q.en} is spelled ${formatSpelledLetters(q.en)}"`;
+
+      const input = document.getElementById("answerInput");
+      input.value = "";
+      input.disabled = false;
+      input.focus();
+
+      const fb = document.getElementById("feedbackBox");
+      fb.className = "feedback";
+      fb.textContent = "";
+
+      document.getElementById("nextQuestionBtn").classList.add("hidden");
+      document.getElementById("submitBtn").disabled = false;
+
+      speakText(`How do you spell ${q.en}?`, 1.0);
+    }
+
+    function checkAnswer(userRaw) {
+      if (answeredCurrent) return;
+      const q = quizQuestions[currentIndex];
+      const cleanUser = normalizeText(userRaw);
+      if (!cleanUser) return;
+
+      const targetWord = normalizeText(q.en);
+      const lettersNoDash = normalizeText(formatSpelledLetters(q.en).replace(/-/g, " "));
+      const lettersWithDash = normalizeText(formatSpelledLetters(q.en));
+      const fullSentence = normalizeText(`${q.en} is spelled ${formatSpelledLetters(q.en)}`);
+
+      const isCorrect =
+        cleanUser === targetWord ||
+        cleanUser === lettersNoDash ||
+        cleanUser === lettersWithDash ||
+        cleanUser === fullSentence ||
+        cleanUser.includes(`${targetWord} is spelled`);
+
+      answeredCurrent = true;
+      document.getElementById("answerInput").disabled = true;
+      document.getElementById("submitBtn").disabled = true;
+
+      const fb = document.getElementById("feedbackBox");
+      const spelled = formatSpelledLetters(q.en);
+
+      if (isCorrect) {
+        sessionScore += 1;
+        state.combo += 1;
+        const bonusStar = state.combo > 0 && state.combo % 5 === 0 ? 2 : 1;
+        state.totalStars += bonusStar;
+        state.wrongIds = state.wrongIds.filter(id => id !== q.id);
+
+        fb.className = "feedback ok";
+        fb.textContent =
+          `答對了！獲得 +${bonusStar} ⭐（目前連續答對 ${state.combo} 題）｜標準回答：${q.en} is spelled ${spelled}`;
+        sessionRecords.push({ q, ok: true, userAnswer: userRaw });
+      } else {
+        state.combo = 0;
+        if (!state.wrongIds.includes(q.id)) {
+          state.wrongIds.push(q.id);
+        }
+        fb.className = "feedback bad";
+        fb.textContent =
+          `再接再厲！正確拼音：${q.en} → ${spelled}（已加入錯題庫）`;
+        sessionRecords.push({ q, ok: false, userAnswer: userRaw });
+      }
+
+      saveState();
+      document.getElementById("sessionScore").textContent = sessionScore;
+      document.getElementById("nextQuestionBtn").classList.remove("hidden");
+      document.getElementById("nextQuestionBtn").focus();
+    }
+
+    function finishSession() {
+      document.getElementById("progressFill").style.width = "100%";
+      document.getElementById("quizCard").classList.add("hidden");
+      document.getElementById("resultCard").classList.remove("hidden");
+
+      const total = quizQuestions.length;
+      document.getElementById("resultSummary").textContent =
+        `本局答對 ${sessionScore} / ${total} 題｜目前累計總星星 ${state.totalStars} ⭐`;
+
+      const wrongInSession = sessionRecords.filter(r => !r.ok);
+      document.getElementById("retrySessionWrongBtn").classList.toggle("hidden", wrongInSession.length === 0);
+
+      const list = document.getElementById("reviewList");
+      list.innerHTML = "";
+      sessionRecords.forEach((rec, idx) => {
+        const div = document.createElement("div");
+        div.className = "review-item";
+        div.innerHTML = `
+          <div>
+            <strong>${idx + 1}. ${rec.q.en}</strong>
+            <span style="color: var(--muted);">（${rec.q.zh}）</span>
+            <div style="font-size: 0.82rem; color: var(--muted);">
+              拼法：${formatSpelledLetters(rec.q.en)}｜你的作答：${rec.userAnswer || "未作答"}
+            </div>
+          </div>
+          <span class="${rec.ok ? "badge-ok" : "badge-err"}">${rec.ok ? "✓ 正確" : "✗ 錯題"}</span>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    // 語音辨識（Web Speech API）
+    function startSpeechRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("此瀏覽器不支援語音辨識，建議使用 Chrome 或改用鍵盤輸入拼音。");
+        return;
+      }
+      const rec = new SpeechRecognition();
+      rec.lang = "en-US";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+
+      const micBtn = document.getElementById("micBtn");
+      micBtn.textContent = "🎙️ 聆聽中...";
+      rec.onresult = event => {
+        const transcript = event.results[0][0].transcript;
+        document.getElementById("answerInput").value = transcript;
+        checkAnswer(transcript);
+      };
+      rec.onend = () => {
+        micBtn.textContent = "🎤 語音";
+      };
+      rec.onerror = () => {
+        micBtn.textContent = "🎤 語音";
+      };
+      rec.start();
+    }
+
+    // 事件綁定
+    document.querySelectorAll(".btn-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".btn-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        state.selectedBook = tab.dataset.book;
+        renderUnitChips();
+        updatePoolSummary();
+        saveState();
+      });
+    });
+
+    document.getElementById("selectAllUnitsBtn").addEventListener("click", () => {
+      VOCAB.forEach(item => {
+        if (state.selectedBook === "ALL" || item.book === state.selectedBook) {
+          state.selectedUnits.add(`${item.book}::${item.unit}`);
+        }
+      });
+      renderUnitChips();
+      updatePoolSummary();
+      saveState();
+    });
+
+    document.getElementById("clearUnitsBtn").addEventListener("click", () => {
+      VOCAB.forEach(item => {
+        if (state.selectedBook === "ALL" || item.book === state.selectedBook) {
+          state.selectedUnits.delete(`${item.book}::${item.unit}`);
+        }
+      });
+      renderUnitChips();
+      updatePoolSummary();
+      saveState();
+    });
+
+    document.getElementById("includePhrasesToggle").addEventListener("change", e => {
+      state.includePhrases = e.target.checked;
+      updatePoolSummary();
+      saveState();
+    });
+
+    document.getElementById("startQuizBtn").addEventListener("click", () => startSession());
+
+    document.getElementById("practiceWrongBtn").addEventListener("click", () => {
+      const wrongPool = VOCAB.filter(v => state.wrongIds.includes(v.id));
+      if (wrongPool.length === 0) {
+        alert("目前錯題庫是空的，太棒了！");
+        return;
+      }
+      startSession(wrongPool);
+    });
+
+    document.getElementById("playNormalBtn").addEventListener("click", () => {
+      const q = quizQuestions[currentIndex];
+      if (q) speakText(`How do you spell ${q.en}?`, 1.0);
+    });
+
+    document.getElementById("playSlowBtn").addEventListener("click", () => {
+      const q = quizQuestions[currentIndex];
+      if (q) speakText(`How do you spell ${q.en}?`, 0.7);
+    });
+
+    document.getElementById("hintLettersBtn").addEventListener("click", () => {
+      const q = quizQuestions[currentIndex];
+      if (!q) return;
+      const lettersOnly = q.en.replace(/[^a-zA-Z]/g, "");
+      document.getElementById("hintOutput").innerHTML =
+        `提示：共有 <code>${lettersOnly.length}</code> 個英文字母，開頭是 <code>${lettersOnly[0].toUpperCase()}</code>`;
+    });
+
+    document.getElementById("revealWordBtn").addEventListener("click", () => {
+      const q = quizQuestions[currentIndex];
+      if (!q) return;
+      document.getElementById("hintOutput").innerHTML =
+        `單字提示：<code>${q.en}</code> → <code>${formatSpelledLetters(q.en)}</code>`;
+    });
+
+    document.getElementById("submitBtn").addEventListener("click", () => {
+      checkAnswer(document.getElementById("answerInput").value);
+    });
+
+    document.getElementById("answerInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        checkAnswer(e.target.value);
+      }
+    });
+
+    document.getElementById("micBtn").addEventListener("click", startSpeechRecognition);
+
+    document.getElementById("nextQuestionBtn").addEventListener("click", () => {
+      currentIndex += 1;
+      if (currentIndex < quizQuestions.length) {
+        renderQuestion();
+      } else {
+        finishSession();
+      }
+    });
+
+    document.getElementById("quitToSetupBtn").addEventListener("click", () => {
+      window.speechSynthesis?.cancel();
+      document.getElementById("quizCard").classList.add("hidden");
+      document.getElementById("setupCard").classList.remove("hidden");
+    });
+
+    document.getElementById("playAgainBtn").addEventListener("click", () => startSession());
+
+    document.getElementById("retrySessionWrongBtn").addEventListener("click", () => {
+      const wrongList = sessionRecords.filter(r => !r.ok).map(r => r.q);
+      startSession(wrongList);
+    });
+
+    document.getElementById("backSetupFromResultBtn").addEventListener("click", () => {
+      document.getElementById("resultCard").classList.add("hidden");
+      document.getElementById("setupCard").classList.remove("hidden");
+    });
+
+    // 初始化
+    document.getElementById("includePhrasesToggle").checked = state.includePhrases;
+    updateStatsUI();
+    renderUnitChips();
+    updatePoolSummary();
+  </script>
+</body>
+</html>
