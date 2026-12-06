@@ -374,7 +374,7 @@
 </head>
 <body>
   <div class="container">
-    <header>
+<header>
       <div class="brand">
         <h1>⭐ 10 題星星單字拼音挑戰</h1>
         <p>模擬比賽提問："How do you spell [Word]?" → "[Word] is spelled ..."</p>
@@ -382,7 +382,15 @@
       <div class="stats-bar">
         <div class="pill stars">⭐ 總星星：<span id="totalStars">0</span></div>
         <div class="pill combo">🔥 連擊：<span id="comboCount">0</span></div>
-        <div class="pill">❌ 錯題庫：<span id="wrongPoolCount">0</span></div>
+        <button
+          type="button"
+          id="openWrongPill"
+          class="pill"
+          style="border-radius: 999px; padding: 8px 14px; font-size: 0.92rem; font-weight: 700; background: #fff5f5; border: 1px solid #ffc9c9; color: #c92a2a; cursor: pointer;"
+          title="點擊查看錯題庫內容"
+        >
+          ❌ 錯題庫：<span id="wrongPoolCount">0</span>（查看）
+        </button>
       </div>
     </header>
 
@@ -410,17 +418,37 @@
         </label>
 
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn-secondary" id="viewWrongBtn">📋 查看錯題庫</button>
           <button class="btn-warn" id="practiceWrongBtn">重練錯題本</button>
           <button class="btn-primary" id="startQuizBtn">開始 10 題挑戰</button>
         </div>
       </div>
     </section>
-<!-- 作答區 -->
+
+    <!-- 錯題庫查看區 -->
+    <section class="card hidden" id="wrongCard">
+      <div class="section-title" style="flex-wrap: wrap;">
+        <span>📋 我的錯題庫（共 <span id="wrongCountTitle">0</span> 題）</span>
+        <span style="font-size: 0.85rem; color: var(--muted); font-weight: 500;">
+          測驗時只要答對該單字，就會自動從錯題庫移除
+        </span>
+      </div>
+
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;">
+        <button class="btn-primary" id="startWrongFromBookBtn">🎯 用錯題庫開始測驗</button>
+        <button class="btn-warn" id="clearAllWrongBtn">🗑️ 清空錯題庫</button>
+        <button class="btn-secondary" id="backSetupFromWrongBtn">← 回範圍設定</button>
+      </div>
+
+      <div class="review-list" id="wrongList"></div>
+    </section>
+
+    <!-- 作答區 -->
     <section class="card hidden" id="quizCard">
       <div class="progress-wrap">
         <div class="progress-meta">
           <span id="qCounter">第 1 / 10 題</span>
-          <span>本局得分：<strong id="sessionScore">0</strong> / 10</span>
+          <span>本局得分：<strong id="sessionScore">0</strong> / <span id="sessionTotal">10</span></span>
         </div>
         <div class="progress-bar">
           <div class="progress-fill" id="progressFill"></div>
@@ -474,11 +502,12 @@
 
     <!-- 結算區 -->
     <section class="card hidden" id="resultCard">
-      <h2 style="margin-top: 0;">🎉 本回合 10 題挑戰完成！</h2>
+      <h2 style="margin-top: 0;">🎉 本回合 <span id="resultTotalTitle">10</span> 題挑戰完成！</h2>
       <p id="resultSummary" style="font-size: 1.05rem;"></p>
       <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
         <button class="btn-primary" id="playAgainBtn">再玩一局 10 題</button>
         <button class="btn-warn" id="retrySessionWrongBtn">只重練本局錯題</button>
+        <button class="btn-secondary" id="viewWrongFromResultBtn">📋 查看目前錯題庫</button>
         <button class="btn-secondary" id="backSetupFromResultBtn">更改範圍</button>
       </div>
       <div class="review-list" id="reviewList"></div>
@@ -1763,13 +1792,17 @@
 
     // 去重複並加上唯一 ID
 // 去重複並加上唯一 ID
+// 去重複並加上唯一 ID
     const VOCAB = [];
+    const VOCAB_BY_ID = new Map();
     const seenKeys = new Set();
     RAW_VOCAB.forEach((item, idx) => {
       const key = `${item.book}|${item.unit}|${item.en.toLowerCase()}`;
       if (!seenKeys.has(key)) {
         seenKeys.add(key);
-        VOCAB.push({ id: `w_${idx}`, ...item });
+        const entry = { id: `w_${idx}`, ...item };
+        VOCAB.push(entry);
+        VOCAB_BY_ID.set(entry.id, entry);
       }
     });
 
@@ -1815,6 +1848,14 @@
       document.getElementById("totalStars").textContent = state.totalStars;
       document.getElementById("comboCount").textContent = state.combo;
       document.getElementById("wrongPoolCount").textContent = state.wrongIds.length;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     function isPhrase(en) {
@@ -1908,6 +1949,7 @@
     let answeredCurrent = false;
     let activeRecognition = null;
     let lastVoiceError = "";
+    let lastSessionMode = "normal"; // "normal" | "wrong"
 
     function stopActiveRecognition() {
       if (activeRecognition) {
@@ -1919,7 +1961,91 @@
       document.getElementById("micBtn").textContent = "🎤 語音";
     }
 
-    function startSession(customPool = null) {
+    // 查看與管理錯題庫
+    function openWrongBook() {
+      window.speechSynthesis?.cancel();
+      stopActiveRecognition();
+      document.getElementById("setupCard").classList.add("hidden");
+      document.getElementById("quizCard").classList.add("hidden");
+      document.getElementById("resultCard").classList.add("hidden");
+      document.getElementById("wrongCard").classList.remove("hidden");
+      renderWrongBook();
+    }
+
+    function renderWrongBook() {
+      const wrongItems = [...state.wrongIds]
+        .reverse()
+        .map(id => VOCAB_BY_ID.get(id))
+        .filter(Boolean);
+
+      document.getElementById("wrongCountTitle").textContent = wrongItems.length;
+      document.getElementById("startWrongFromBookBtn").disabled = wrongItems.length === 0;
+      document.getElementById("clearAllWrongBtn").disabled = wrongItems.length === 0;
+
+      const list = document.getElementById("wrongList");
+      list.innerHTML = "";
+
+      if (wrongItems.length === 0) {
+        list.innerHTML = `
+          <div style="text-align: center; padding: 28px 14px; color: var(--muted); background: #f8fafc; border: 1px dashed var(--border); border-radius: 12px;">
+            🎉 目前錯題庫是空的！代表沒有尚未訂正的單字。
+          </div>
+        `;
+        return;
+      }
+
+      wrongItems.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "review-item";
+        row.style.flexWrap = "wrap";
+        row.style.gap = "10px";
+
+        const info = document.createElement("div");
+        info.innerHTML = `
+          <div>
+            <strong>${idx + 1}. ${escapeHtml(item.en)}</strong>
+            <span style="color: var(--muted);">（${escapeHtml(item.zh)}）</span>
+          </div>
+          <div style="font-size: 0.82rem; color: var(--muted); margin-top: 2px;">
+            ${item.book === "FF3" ? "Family and Friends 3" : "Side by Side 1"} · ${escapeHtml(item.unit)} ｜ 拼法：${escapeHtml(formatSpelledLetters(item.en))}
+          </div>
+        `;
+
+        const actions = document.createElement("div");
+        actions.style.display = "flex";
+        actions.style.gap = "6px";
+        actions.style.flexWrap = "wrap";
+
+        const speakBtn = document.createElement("button");
+        speakBtn.type = "button";
+        speakBtn.className = "btn-secondary";
+        speakBtn.style.padding = "6px 10px";
+        speakBtn.style.fontSize = "0.82rem";
+        speakBtn.textContent = "🔊 發音";
+        speakBtn.onclick = () => speakText(item.en, 0.9);
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "btn-secondary";
+        removeBtn.style.padding = "6px 10px";
+        removeBtn.style.fontSize = "0.82rem";
+        removeBtn.textContent = "✓ 移除";
+        removeBtn.title = "手動從錯題庫移除";
+        removeBtn.onclick = () => {
+          state.wrongIds = state.wrongIds.filter(id => id !== item.id);
+          saveState();
+          renderWrongBook();
+        };
+
+        actions.appendChild(speakBtn);
+        actions.appendChild(removeBtn);
+        row.appendChild(info);
+        row.appendChild(actions);
+        list.appendChild(row);
+      });
+    }
+
+    function startSession(customPool = null, isWrongMode = false) {
       let basePool = customPool || getFilteredPool();
       if (!customPool && !state.includePhrases) {
         basePool = basePool.filter(item => !isPhrase(item.en));
@@ -1928,6 +2054,8 @@
         alert("目前選擇的範圍沒有符合的題目，請調整單元或打開「包含片語與多字詞」開關。");
         return;
       }
+
+      lastSessionMode = isWrongMode ? "wrong" : "normal";
 
       const wrongSet = new Set(state.wrongIds);
       const wrongItems = basePool.filter(v => wrongSet.has(v.id));
@@ -1943,6 +2071,7 @@
       sessionRecords = [];
 
       document.getElementById("setupCard").classList.add("hidden");
+      document.getElementById("wrongCard").classList.add("hidden");
       document.getElementById("resultCard").classList.add("hidden");
       document.getElementById("quizCard").classList.remove("hidden");
 
@@ -1957,12 +2086,12 @@
 
       document.getElementById("qCounter").textContent = `第 ${currentIndex + 1} / ${total} 題`;
       document.getElementById("sessionScore").textContent = sessionScore;
+      document.getElementById("sessionTotal").textContent = total;
       document.getElementById("progressFill").style.width = `${(currentIndex / total) * 100}%`;
 
       document.getElementById("qSourceTag").textContent =
         `${q.book === "FF3" ? "Family and Friends 3" : "Side by Side 1"} · ${q.unit}`;
 
-      // 作答前隱藏中文與單字，避免提前看到答案
       const zhEl = document.getElementById("qChinese");
       zhEl.textContent = q.zh;
       zhEl.classList.add("hidden");
@@ -2019,6 +2148,7 @@
       setVoiceStatus("");
 
       const spelled = formatSpelledLetters(q.en);
+      const wasInWrongPool = state.wrongIds.includes(q.id);
 
       if (isCorrect) {
         sessionScore += 1;
@@ -2028,12 +2158,13 @@
         state.wrongIds = state.wrongIds.filter(id => id !== q.id);
 
         fb.className = "feedback ok";
+        const removedNote = wasInWrongPool ? "｜✨ 已從錯題庫移除" : "";
         fb.textContent =
-          `答對了！獲得 +${bonusStar} ⭐（目前連續答對 ${state.combo} 題）｜${q.en}（${q.zh}）→ ${q.en} is spelled ${spelled}`;
+          `答對了！獲得 +${bonusStar} ⭐（目前連續答對 ${state.combo} 題）${removedNote}｜${q.en}（${q.zh}）→ ${q.en} is spelled ${spelled}`;
         sessionRecords.push({ q, ok: true, userAnswer: userRaw });
       } else {
         state.combo = 0;
-        if (!state.wrongIds.includes(q.id)) {
+        if (!wasInWrongPool) {
           state.wrongIds.push(q.id);
         }
         fb.className = "feedback bad";
@@ -2055,8 +2186,19 @@
       document.getElementById("resultCard").classList.remove("hidden");
 
       const total = quizQuestions.length;
+      document.getElementById("resultTotalTitle").textContent = total;
       document.getElementById("resultSummary").textContent =
         `本局答對 ${sessionScore} / ${total} 題｜目前累計總星星 ${state.totalStars} ⭐`;
+
+      const playAgainBtn = document.getElementById("playAgainBtn");
+      if (lastSessionMode === "wrong") {
+        const remainingWrong = state.wrongIds.length;
+        playAgainBtn.textContent = remainingWrong > 0
+          ? `繼續測驗剩餘錯題（剩 ${remainingWrong} 題）`
+          : "🎉 錯題已清空！改玩新挑戰";
+      } else {
+        playAgainBtn.textContent = "再玩一局 10 題";
+      }
 
       const wrongInSession = sessionRecords.filter(r => !r.ok);
       document.getElementById("retrySessionWrongBtn").classList.toggle("hidden", wrongInSession.length === 0);
@@ -2068,10 +2210,10 @@
         div.className = "review-item";
         div.innerHTML = `
           <div>
-            <strong>${idx + 1}. ${rec.q.en}</strong>
-            <span style="color: var(--muted);">（${rec.q.zh}）</span>
+            <strong>${idx + 1}. ${escapeHtml(rec.q.en)}</strong>
+            <span style="color: var(--muted);">（${escapeHtml(rec.q.zh)}）</span>
             <div style="font-size: 0.82rem; color: var(--muted);">
-              拼法：${formatSpelledLetters(rec.q.en)}｜你的作答：${rec.userAnswer || "未作答"}
+              拼法：${escapeHtml(formatSpelledLetters(rec.q.en))}｜你的作答：${escapeHtml(rec.userAnswer || "未作答")}
             </div>
           </div>
           <span class="${rec.ok ? "badge-ok" : "badge-err"}">${rec.ok ? "✓ 正確" : "✗ 錯題"}</span>
@@ -2080,7 +2222,7 @@
       });
     }
 
-    // 語音辨識（Web Speech API）：辨識結果先填入輸入框，讓使用者確認後按「送出答案」
+    // 語音辨識（Web Speech API）
     function startSpeechRecognition() {
       if (answeredCurrent) return;
 
@@ -2199,15 +2341,36 @@
       saveState();
     });
 
-    document.getElementById("startQuizBtn").addEventListener("click", () => startSession());
+    document.getElementById("startQuizBtn").addEventListener("click", () => startSession(null, false));
 
-    document.getElementById("practiceWrongBtn").addEventListener("click", () => {
-      const wrongPool = VOCAB.filter(v => state.wrongIds.includes(v.id));
+    function startWrongPoolQuiz() {
+      const wrongPool = state.wrongIds.map(id => VOCAB_BY_ID.get(id)).filter(Boolean);
       if (wrongPool.length === 0) {
         alert("目前錯題庫是空的，太棒了！");
         return;
       }
-      startSession(wrongPool);
+      startSession(wrongPool, true);
+    }
+
+    document.getElementById("practiceWrongBtn").addEventListener("click", startWrongPoolQuiz);
+    document.getElementById("startWrongFromBookBtn").addEventListener("click", startWrongPoolQuiz);
+
+    document.getElementById("openWrongPill").addEventListener("click", openWrongBook);
+    document.getElementById("viewWrongBtn").addEventListener("click", openWrongBook);
+    document.getElementById("viewWrongFromResultBtn").addEventListener("click", openWrongBook);
+
+    document.getElementById("backSetupFromWrongBtn").addEventListener("click", () => {
+      document.getElementById("wrongCard").classList.add("hidden");
+      document.getElementById("setupCard").classList.remove("hidden");
+    });
+
+    document.getElementById("clearAllWrongBtn").addEventListener("click", () => {
+      if (state.wrongIds.length === 0) return;
+      if (confirm(`確定要清空全部 ${state.wrongIds.length} 筆錯題紀錄嗎？`)) {
+        state.wrongIds = [];
+        saveState();
+        renderWrongBook();
+      }
     });
 
     document.getElementById("playNormalBtn").addEventListener("click", () => {
@@ -2232,14 +2395,14 @@
       const q = quizQuestions[currentIndex];
       if (!q) return;
       document.getElementById("hintOutput").innerHTML =
-        `中文提示：<code>${q.zh}</code>`;
+        `中文提示：<code>${escapeHtml(q.zh)}</code>`;
     });
 
     document.getElementById("revealWordBtn").addEventListener("click", () => {
       const q = quizQuestions[currentIndex];
       if (!q) return;
       document.getElementById("hintOutput").innerHTML =
-        `單字提示：<code>${q.en}</code>（${q.zh}）→ <code>${formatSpelledLetters(q.en)}</code>`;
+        `單字提示：<code>${escapeHtml(q.en)}</code>（${escapeHtml(q.zh)}）→ <code>${escapeHtml(formatSpelledLetters(q.en))}</code>`;
     });
 
     document.getElementById("submitBtn").addEventListener("click", () => {
@@ -2271,11 +2434,20 @@
       document.getElementById("setupCard").classList.remove("hidden");
     });
 
-    document.getElementById("playAgainBtn").addEventListener("click", () => startSession());
+    document.getElementById("playAgainBtn").addEventListener("click", () => {
+      if (lastSessionMode === "wrong") {
+        const remaining = state.wrongIds.map(id => VOCAB_BY_ID.get(id)).filter(Boolean);
+        if (remaining.length > 0) {
+          startSession(remaining, true);
+          return;
+        }
+      }
+      startSession(null, false);
+    });
 
     document.getElementById("retrySessionWrongBtn").addEventListener("click", () => {
       const wrongList = sessionRecords.filter(r => !r.ok).map(r => r.q);
-      startSession(wrongList);
+      startSession(wrongList, true);
     });
 
     document.getElementById("backSetupFromResultBtn").addEventListener("click", () => {
